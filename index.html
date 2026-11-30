@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GTA 6 Kapitel-Guide</title>
+<meta name="theme-color" content="#08080a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GTA 6 Guide">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: dark control panel, four tabs, sunset gradient only on accents (progress, active chips, rules). */
+:root {
+  --bg: #08080a;
+  --panel: #121216;
+  --panel-2: #1a1a20;
+  --line: #2a2a33;
+  --text: #f1eef5;
+  --muted: #9a97a6;
+  --pink: #ff4f9a;
+  --orange: #ff8c42;
+  --yellow: #ffc857;
+  --purple: #8b5cf6;
+  --sunset: linear-gradient(90deg, #ffc857 0%, #ff8c42 28%, #ff4f9a 62%, #8b5cf6 100%);
+  --ok: #3ddc97;
+  --warn: #ffb020;
+  --claim: #b39cff;
+  --cyan: #5cc8ff;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Barlow", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.45; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: calc(24px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 64px max(16px, env(safe-area-inset-left)); }
+html { -webkit-text-size-adjust: 100%; }
+body { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+.ftoggle { margin-left: auto; }
+.filters.collapsed > .frow:not(:first-child) { display: none; }
+.save-toggle { margin-left: auto; }
+.save.compact .stages, .save.compact .save-note { display: none; }
+.backup { margin-top: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.backup h2 { margin: 0; font: 800 1.3rem var(--font-display); text-transform: uppercase; }
+.backup p { margin: 0; color: #cfcbd9; font-size: .92rem; }
+.backup textarea { width: 100%; min-height: 80px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 10px; font: .85rem ui-monospace, monospace; resize: vertical; }
+.backup .msg { color: var(--ok); font-size: .9rem; min-height: 1.2em; }
+table.veh th:first-child, table.veh td.name { position: sticky; left: 0; z-index: 1; background: var(--panel); }
+table.veh td.name { background: var(--bg); }
+@media (max-width: 700px) {
+  .wrap { padding-top: calc(14px + env(safe-area-inset-top)); padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  h1 { font-size: 2.1rem; }
+  .sub { display: none; }
+  .tabs { position: fixed; left: 0; right: 0; bottom: 0; margin: 0; z-index: 30; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+    padding: 6px max(8px, env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-right));
+    background: rgba(8, 8, 10, .94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--line); }
+  .tab { flex-direction: column; justify-content: center; gap: 2px; padding: 7px 2px; font-size: .82rem; border-radius: 10px; }
+  .tab svg { width: 22px; height: 22px; }
+  .tab .badge { font-size: .68rem; padding: 0 6px; }
+  .save { padding: 12px; gap: 10px; }
+  .save-goal { font-size: 1.7rem; }
+  .amt { margin-left: 0; width: 100%; justify-content: space-between; }
+  .amt input { width: 60%; }
+  .stages { grid-auto-flow: column; grid-auto-columns: 70%; grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; }
+  .stage { scroll-snap-align: start; }
+  .chk { padding: 2px 4px 4px 0; }
+  .box { width: 26px; height: 26px; }
+  .chip { padding: 8px 12px; }
+  .chead h2 { font-size: 1.6rem; }
+  section.chap { margin-top: 20px; }
+}
+header.top { display: flex; flex-direction: column; gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--line); position: relative; }
+header.top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; background: var(--sunset); }
+h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.2rem, 7vw, 3.6rem); line-height: .95; margin: 0; text-transform: uppercase; text-wrap: balance; }
+h1 span { background: var(--sunset); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sub { color: var(--muted); margin: 0; max-width: 64ch; }
+.progress { display: flex; align-items: center; gap: 12px; }
+.bar { flex: 1; height: 10px; background: var(--panel-2); border-radius: 99px; overflow: hidden; border: 1px solid var(--line); }
+.bar > i { display: block; height: 100%; width: 0; background: var(--sunset); transition: width .3s; }
+.pct { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 14px; }
+.tab { font: 700 1.05rem var(--font-display); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 9px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.tab[aria-selected="true"] { color: #fff; background: linear-gradient(var(--panel), var(--panel)) padding-box, var(--sunset) border-box; border: 1px solid transparent; }
+.tab svg { width: 18px; height: 18px; }
+.tab .badge { font: 600 .78rem var(--font-body); letter-spacing: 0; color: var(--muted); background: var(--panel-2); border-radius: 99px; padding: 1px 8px; font-variant-numeric: tabular-nums; }
+
+.filters { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.frow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.flabel { font: 700 .8rem var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); min-width: 78px; }
+.search { position: relative; flex: 1; min-width: 200px; }
+.search svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; color: var(--muted); }
+.search input { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 10px 36px; font: inherit; }
+.chip { display: inline-flex; align-items: center; gap: 6px; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 99px; padding: 6px 12px; font: 500 .9rem var(--font-body); cursor: pointer; }
+.chip svg { width: 15px; height: 15px; }
+.chip[aria-pressed="true"] { color: #12060c; border-color: transparent; background: var(--sunset); font-weight: 600; }
+.chip.reset { background: transparent; color: var(--muted); border-style: dashed; }
+.count { color: var(--muted); font-size: .9rem; margin-left: auto; font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+
+section.chap { margin-top: 26px; }
+.chead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 0 2px 10px; border-bottom: 1px solid var(--line); }
+.chead h2 { margin: 0; font: 800 1.9rem var(--font-display); text-transform: uppercase; letter-spacing: .02em; }
+.chead .where { color: var(--muted); }
+.chead .pn { margin-left: auto; font: 600 .85rem var(--font-body); color: var(--orange); border: 1px solid #5a3a20; background: #1d130c; padding: 3px 10px; border-radius: 99px; }
+.chead .n { color: var(--muted); font-variant-numeric: tabular-nums; font-size: .9rem; }
+.sublabel { font: 700 .8rem var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 16px 2px 4px; }
+ul.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.item { display: grid; grid-template-columns: auto auto 1fr; gap: 12px; padding: 12px 4px; border-bottom: 1px solid var(--line); align-items: start; }
+.item:hover { background: #0e0e12; }
+.item.compact { padding: 9px 4px; }
+.item.compact .ico { width: 32px; height: 32px; }
+.item.ponr { background: linear-gradient(90deg, #1d130c, transparent 60%); }
+.chk { display: inline-flex; padding-top: 3px; cursor: pointer; }
+.chk input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.box { width: 22px; height: 22px; border-radius: 6px; border: 2px solid #4a4a56; display: inline-grid; place-items: center; background: var(--bg); }
+.box svg { width: 14px; height: 14px; opacity: 0; color: #12060c; }
+.chk input:checked + .box { background: var(--sunset); border-color: transparent; }
+.chk input:checked + .box svg { opacity: 1; }
+.chk input:focus-visible + .box { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.ico { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--panel-2); border: 1px solid var(--line); }
+.ico svg { width: 19px; height: 19px; }
+.c-weapon { color: var(--pink); } .c-vehicle { color: var(--orange); } .c-clothing { color: var(--purple); }
+.c-collect { color: var(--yellow); } .c-mission, .c-story { color: var(--cyan); } .c-money { color: var(--ok); } .c-garage { color: #ff7ad1; }
+.c-task { color: var(--muted); } .c-opt { color: var(--yellow); } .c-sf { color: var(--pink); }
+.body h3 { margin: 0 0 2px; font: 600 1.02rem var(--font-body); }
+.body p { margin: 0 0 7px; color: #cfcbd9; font-size: .93rem; max-width: 72ch; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { display: inline-flex; align-items: center; gap: 5px; font-size: .76rem; font-weight: 600; padding: 2px 9px; border-radius: 99px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); }
+.tag svg { width: 12px; height: 12px; }
+.tag.dl { color: var(--yellow); border-color: #4d4020; background: #1a160b; }
+.tag.confirmed { color: var(--ok); border-color: #1c4a37; background: #0c1a14; }
+.tag.disputed { color: var(--warn); border-color: #5a4210; background: #1c1608; }
+.tag.claimed { color: var(--claim); border-color: #3d3466; background: #14102a; }
+.tag.ult, .tag.sf { color: var(--pink); border-color: #5a2040; background: #1e0c15; }
+.tag.jason { color: var(--cyan); border-color: #1d4660; background: #0b1820; }
+.tag.lucia { color: #ff9ad0; border-color: #5a2a48; background: #1d0d17; }
+.tag.ponr { color: var(--orange); border-color: #5a3a20; background: #1d130c; }
+.tag.miss { color: var(--warn); border-color: #5a4210; background: #1c1608; }
+.item.done .body h3 { text-decoration: line-through; color: var(--muted); }
+.item.done .body p { color: #77747f; }
+.item.done .ico { opacity: .5; }
+
+.intro { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; color: #cfcbd9; font-size: .95rem; }
+.intro strong { color: var(--text); }
+.gg { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-top: 12px; }
+.gcard { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 14px 14px 18px; display: flex; flex-direction: column; gap: 8px; position: relative; overflow: hidden; }
+.gcard::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--sunset); }
+.gtop { display: flex; align-items: center; gap: 10px; }
+.gtop h3 { margin: 0; font: 700 1.2rem var(--font-display); text-transform: uppercase; letter-spacing: .02em; flex: 1; line-height: 1.1; }
+.gmeta { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; font-size: .9rem; margin: 0; }
+.gmeta dt { color: var(--muted); } .gmeta dd { margin: 0; }
+.gcard.done { opacity: .6; }
+.gh { font: 800 1.4rem var(--font-display); text-transform: uppercase; margin: 24px 0 0; }
+
+.tablewrap { overflow-x: auto; margin-top: 14px; border: 1px solid var(--line); border-radius: 14px; }
+table.veh { width: 100%; border-collapse: collapse; font-size: .92rem; min-width: 760px; }
+table.veh th { position: sticky; top: 0; background: var(--panel); text-align: left; font: 700 .82rem var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0; border-bottom: 1px solid var(--line); }
+table.veh th button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 4px; padding: 10px 10px; width: 100%; box-sizing: border-box; }
+table.veh th button:focus-visible { outline: 2px solid var(--yellow); outline-offset: -2px; }
+table.veh th[aria-sort="ascending"] button, table.veh th[aria-sort="descending"] button { color: var(--text); }
+table.veh td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+table.veh tr:hover td { background: #0e0e12; }
+td.name { font-weight: 600; }
+td.name small { display: block; font-weight: 400; color: var(--muted); }
+.stat { display: flex; align-items: center; gap: 8px; min-width: 92px; font-variant-numeric: tabular-nums; }
+.stat .sb { flex: 1; height: 6px; background: var(--panel-2); border-radius: 99px; overflow: hidden; min-width: 40px; }
+.stat .sb i { display: block; height: 100%; background: var(--sunset); }
+.stat.na { color: #55525e; }
+.cls { display: inline-flex; align-items: center; gap: 6px; color: #cfcbd9; }
+.cls svg { width: 15px; height: 15px; color: var(--orange); }
+.save { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+.save-top { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: flex-end; }
+.save-top .blk { display: flex; flex-direction: column; gap: 2px; }
+.lbl { font: 700 .78rem var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+.lbl svg { width: 14px; height: 14px; }
+.save-goal { font: 800 2.1rem var(--font-display); line-height: 1; font-variant-numeric: tabular-nums; }
+.save-goal small { font: 600 1rem var(--font-body); color: var(--muted); margin-left: 6px; }
+.save-dl { font: 600 1rem var(--font-body); }
+.save-dl em { font-style: normal; color: var(--muted); font-weight: 500; }
+.amt { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.amt input { width: 150px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font: 600 1rem var(--font-body); font-variant-numeric: tabular-nums; text-align: right; }
+.scale { position: relative; height: 58px; margin: 0 14px; }
+.scale .track { position: absolute; left: 0; right: 0; top: 24px; height: 10px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 99px; overflow: hidden; }
+.scale .track { overflow: visible; }
+.scale .track i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #1aff8c, #39ff14); box-shadow: 0 0 6px #39ff14, 0 0 14px rgba(57, 255, 20, .55); transition: width .3s; }
+.scale .tick { position: absolute; top: 19px; width: 2px; height: 20px; background: #4a4a56; transform: translateX(-1px); }
+.scale .tick span { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); font-size: .72rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.scale .tick.hit { background: #39ff14; box-shadow: 0 0 6px #39ff14; }
+.scale .tick.hit span { color: #39ff14; }
+.needle { position: absolute; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; color: var(--pink); transition: left .3s; pointer-events: none; }
+.needle svg { width: 16px; height: 16px; }
+.needle b { width: 2px; height: 22px; background: var(--pink); margin-top: -2px; box-shadow: 0 0 8px var(--pink); }
+.stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+.stage { border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; background: var(--bg); display: flex; flex-direction: column; gap: 6px; font-size: .85rem; text-align: left; color: var(--text); }
+.stage.cur { background: linear-gradient(var(--bg), var(--bg)) padding-box, var(--sunset) border-box; border: 1px solid transparent; }
+.stage .sh { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+.stage .sh button { all: unset; cursor: pointer; font: 700 1rem var(--font-display); text-transform: uppercase; letter-spacing: .03em; }
+.stage .sh button:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.stage .sv { font-variant-numeric: tabular-nums; color: var(--muted); }
+.stage .sd { color: var(--muted); }
+.conf { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); border-radius: 8px; padding: 6px 8px; font: 600 .82rem var(--font-body); cursor: pointer; }
+.conf svg { width: 14px; height: 14px; }
+.conf[aria-pressed="true"] { background: #0c1a14; color: var(--ok); border-color: #1c4a37; }
+.conf.big { padding: 9px 14px; font-size: .95rem; }
+.conf.big[aria-pressed="false"] { background: var(--sunset); color: #12060c; border-color: transparent; }
+.save-note { font-size: .92rem; color: #cfcbd9; margin: 0; max-width: 80ch; }
+.save-note strong { color: var(--text); }
+.save-alert { display: flex; align-items: center; gap: 10px; background: #2a0d14; border: 1px solid #7a2236; color: #ffb3c4; border-radius: 10px; padding: 9px 12px; font-weight: 600; font-size: .93rem; }
+.save-alert svg { width: 18px; height: 18px; flex: none; }
+.save-alert.ok { background: #0c1a14; border-color: #1c4a37; color: var(--ok); }
+.save-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.save-row .auto { margin-left: auto; }
+.tag.bm-ok { color: var(--ok); border-color: #1c4a37; background: #0c1a14; }
+.tag.bm-open { color: #ffb3c4; border-color: #7a2236; background: #2a0d14; }
+.empty { text-align: center; color: var(--muted); padding: 40px 16px; border: 1px dashed var(--line); border-radius: 14px; margin-top: 20px; }
+footer { margin-top: 40px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); padding-top: 14px; max-width: 82ch; }
+[hidden] { display: none !important; }
+@media (max-width: 560px) {
+  .flabel { min-width: 100%; }
+  .item { grid-template-columns: auto 1fr; }
+  .item .ico { display: none; }
+  .chead .pn { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>GTA 6 <span>Kapitel-Guide</span></h1>
+    <p class="sub">Alle Missionen pro Kapitel, alles Verpassbare, freischaltbare Garagen und die Fahrzeugwerte. Filtern, abhaken, weiterspielen. Stand 30.11.2026.</p>
+    <div class="progress"><div class="bar" role="progressbar" aria-label="Fortschritt Missionen" id="bar"><i id="barfill"></i></div><div class="pct" id="pct"></div></div>
+    <section class="save" id="save" aria-label="BuckMe-Sparziel"></section>
+  </header>
+
+  <div class="tabs" role="tablist" id="tabs"></div>
+
+  <div id="view-kap" role="tabpanel">
+    <div class="intro">Story-Missionen in Spielreihenfolge, danach die <strong>optionalen Missionen und Nebenquests</strong>, die im Kapitel freigeschaltet werden. Was mit <strong>Wendepunkt</strong> markiert ist, solltest du erst starten, wenn alles Offene erledigt ist. Nebenquests ohne Sanduhr laufen meist ins nächste Kapitel weiter.</div>
+    <div class="filters">
+      <div class="frow"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q-kap" type="search" placeholder="Mission suchen, zum Beispiel Yago, Moses, Heist" aria-label="Missionen durchsuchen"></div><span class="count" id="count-kap"></span></div>
+      <div class="frow"><span class="flabel">Kapitel</span><span id="f-kap-chap" class="frow"></span></div>
+      <div class="frow"><span class="flabel">Typ</span><span id="f-kap-type" class="frow"></span></div>
+      <div class="frow"><span class="flabel">Figur</span><span id="f-kap-char" class="frow"></span></div>
+      <div class="frow"><span class="flabel">Optionen</span><span id="f-kap-opt" class="frow"></span></div>
+    </div>
+    <div id="list-kap"></div>
+  </div>
+
+  <div id="view-miss" role="tabpanel" hidden>
+    <div class="filters">
+      <div class="frow"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q-miss" type="search" placeholder="Suchen, zum Beispiel Revolver, Magazin, Cheetah" aria-label="Missables durchsuchen"></div><span class="count" id="count-miss"></span></div>
+      <div class="frow"><span class="flabel">Kapitel</span><span id="f-miss-chap" class="frow"></span></div>
+      <div class="frow"><span class="flabel">Kategorie</span><span id="f-miss-cat" class="frow"></span></div>
+      <div class="frow"><span class="flabel">Status</span><span id="f-miss-status" class="frow"></span></div>
+      <div class="frow"><span class="flabel">Optionen</span><span id="f-miss-opt" class="frow"></span></div>
+    </div>
+    <div id="list-miss"></div>
+  </div>
+
+  <div id="view-gar" role="tabpanel" hidden>
+    <div class="intro" id="gintro"></div>
+    <div class="filters">
+      <div class="frow"><span class="flabel">Art</span><span id="f-gar-type" class="frow"></span></div>
+      <div class="frow"><span class="flabel">Optionen</span><span id="f-gar-opt" class="frow"></span></div>
+    </div>
+    <div id="list-gar"></div>
+  </div>
+
+  <div id="view-veh" role="tabpanel" hidden>
+    <div class="intro">Werte aus dem Tuning-Menü des Spiels auf einer Skala von 0 bis 10. GTA 6 zeigt <strong>keine km/h und keinen Bremswert</strong>, sondern Speed, Beschleunigung, Handling auf Strasse und im Gelände sowie Stärke. Boote, Flugzeuge und Spezialfahrzeuge haben in der Quelle noch keine Werte. Klick auf eine Spaltenüberschrift sortiert.</div>
+    <div class="filters">
+      <div class="frow"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q-veh" type="search" placeholder="Fahrzeug suchen, zum Beispiel Infernus, Comet, Sanchez" aria-label="Fahrzeuge durchsuchen"></div><span class="count" id="count-veh"></span></div>
+      <div class="frow"><span class="flabel">Klasse</span><span id="f-veh-cls" class="frow"></span></div>
+      <div class="frow"><span class="flabel">Optionen</span><span id="f-veh-opt" class="frow"></span></div>
+    </div>
+    <div class="tablewrap"><table class="veh"><thead><tr id="veh-head"></tr></thead><tbody id="veh-body"></tbody></table></div>
+  </div>
+
+  <section class="backup" aria-labelledby="bk-h">
+    <h2 id="bk-h">Fortschritt sichern</h2>
+    <p>Die Haken liegen nur auf diesem Gerät. Das App-Symbol auf dem Startbildschirm hat einen eigenen Speicher, getrennt von Safari. Kopiere den Code, um ihn zu sichern oder auf ein anderes Gerät zu übertragen.</p>
+    <div class="frow"><button type="button" class="chip" id="bk-copy">Code kopieren</button><button type="button" class="chip" id="bk-load">Code einfügen und laden</button></div>
+    <textarea id="bk-text" aria-label="Sicherungscode" placeholder="Hier erscheint der Code bzw. hier einfügen"></textarea>
+    <div class="msg" id="bk-msg" role="status"></div>
+  </section>
+
+  <footer>
+    Die Angaben stammen aus Drittquellen der Launch-Woche (u. a. PowerPyx, KeenGamer, eGamers, Thegameswiki, Game-Checklists, VI Field Guide, GTA6Gang), nicht von Rockstar. Die Reihenfolge der Story-Missionen folgt einer Quelle und kann leicht abweichen; Figur-Zuordnungen sind nur dort angegeben, wo eine Quelle sie nennt. <strong>Bestätigt</strong>: mehrere Quellen stimmen überein. <strong>Umstritten</strong>: Quellen widersprechen sich, geh vom früheren Zeitpunkt aus. <strong>Behauptet</strong>: nur eine Quelle. Die Haken werden nur in diesem Browser gespeichert.
+  </footer>
+</div>
+
+<script>
+(function () {
+  var ICONS = {
+    weapon: '<circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>',
+    vehicle: '<path d="M3 17v-4l2-6h14l2 6v4zM3 13h18"/><circle cx="7.5" cy="17.5" r="1.6"/><circle cx="16.5" cy="17.5" r="1.6"/>',
+    clothing: '<path d="M8 3L3 6l2 4 3-1v12h8V9l3 1 2-4-5-3a4 4 0 0 1-8 0z"/>',
+    collect: '<path d="M4 5a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 2h12"/>',
+    mission: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+    story: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+    task: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/>',
+    opt: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+    sf: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+    money: '<circle cx="12" cy="12" r="9"/><path d="M12 6v12M15 9h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9"/>',
+    garage: '<path d="M3 11l9-7 9 7v9H3zM7 20v-6h10v6M7 17h10"/>',
+    hourglass: '<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>',
+    check: '<path d="M5 12l5 5 9-10"/>',
+    star: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+    warn: '<path d="M12 3l10 18H2zM12 10v5M12 18h.01"/>',
+    list: '<path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
+    trophy: '<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8"/>',
+    boat: '<path d="M3 15l2 5h14l2-5zM12 3v12M12 4l6 9H12"/>',
+    plane: '<path d="M2 13l8-2 4-8h2l-2 8 6 1 2-2h1l-1 4 1 4h-1l-2-2-6 1 2 8h-2l-4-8-8-2z"/>',
+    bike: '<circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M10 9l-1-3H7M15 9l1-3h2"/>',
+    truck: '<path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/>'
+  };
+  function svg(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[n] || ICONS.vehicle) + '</svg>'; }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function $(id) { return document.getElementById(id); }
+  function chip(label, pressed, data, icon) { return '<button type="button" class="chip" aria-pressed="' + pressed + '" data-f="' + data + '">' + (icon ? svg(icon) : "") + esc(label) + '</button>'; }
+  function anyOn(o) { for (var k in o) if (o[k]) return true; return false; }
+
+  var KEY = "gta6-guide-v2";
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { done = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+
+  /* ---------- Kapitel / Missionen ---------- */
+  var CH = [
+    ["P", "Prolog", "Lucia", ""],
+    ["1", "Kapitel 1", "Just Like Paradise · Jason · Key Lento", "Wendepunkt: «Tourist Trap»"],
+    ["2", "Kapitel 2", "Paradise Lost · Starlet Motel", "Wendepunkt: «Checking Out» (15 000 $)"],
+    ["3", "Kapitel 3", "Vice City · Bayside-Wohnung", "Wendepunkt: Auszug in «Ocean Beach»"],
+    ["4", "Kapitel 4", "Vice City, Baby · Y Hotel", "Wendepunkt: «Sunset»"],
+    ["5", "Kapitel 5", "Finale", "Letzter Wendepunkt: «Meet Abe»"],
+    ["A", "Jederzeit", "Kapitelunabhängige Nebenquests", ""]
+  ];
+  var TYPES = { story: "Story", task: "Handy-Aufgabe", opt: "Optional", sf: "Nebenquest" };
+  // [chapter, name, type, char (J/L/""), flags (p=Wendepunkt, t=Sanduhr/zeitlich, m=verpassbar, s=zählt für Strangers & Freaks), note]
+  var M = [
+    ["P","Prologue","story","L","","Ladenüberfall. Flucht übers Wasser mit dem Seashark gibt einen zusätzlichen Dialog."],
+    ["1","Gone Fishing","story","J","",""],
+    ["1","Gear Up","story","","",""],
+    ["1","Unwanted Attention","story","","",""],
+    ["1","Pipework","story","","","Danach Macizo-Zigarre am Strassenrand aufheben."],
+    ["1","Lab Fees","story","","",""],
+    ["1","Just a Scratch","story","","","Gratis Ganado-Retro-Umbau (Ultimate Edition) im Pro-Builds-Menü."],
+    ["1","Hey Arnold!","story","","","Entscheidung: Arnold töten oder verschonen."],
+    ["1","Island Dreams","story","","",""],
+    ["1","Feng Shui","story","","","Danach Halskette für Lucia beim Juwelier (475 $)."],
+    ["1","Coming Home","story","","","Vorher Haus reparieren und Besorgungen für Lucia erledigen."],
+    ["1","Clean Up After Donnie","story","","",""],
+    ["1","Buck Me","story","","","Schaltet die Bank-App BuckMe frei."],
+    ["1","Down to Earth","story","","","Danach Balkon-Meditation mit Lucia möglich."],
+    ["1","Deposit Cash Into BuckMe","task","","",""],
+    ["1","Save for the Future","task","","","Family Savings: bis 5000 $ überleben den Kapitelwechsel."],
+    ["1","Day Release","story","","","Sonnenbrille für Lucia vom Paar auf dem mittleren Deck."],
+    ["1","Clear Skies","story","","","Vorher Drogen an Fence Donnie verkaufen."],
+    ["1","Building a Life","task","","",""],
+    ["1","Swamped","story","","","Vorher «Ring the Bell!» bei Cal erledigen."],
+    ["1","Don Gone","story","","","Donnie's H&L .38 im Kofferraum, Sonnenbrille im Trailer."],
+    ["1","Recalibration","story","","","Letzte sichere Mission. Bargeld einzahlen, manuell speichern."],
+    ["1","Tourist Trap","story","","p","Startet eine Missionskette ohne Freeroam. Bargeld und Haus gehen verloren."],
+    ["1","Home Sweet Home","story","L","","Andys Jacke: unentdeckt zum Fluchtauto."],
+    ["1","Discharge Time","story","","","Kapitelende."],
+    ["1","Besorgungen für Lucia","task","J","tm","Blumen, Einkauf, Friseur, Kleider bei Andy. Bis zur Gefängnisabholung."],
+    ["1","Haus reparieren","task","J","tm","Treppe, Dach, Geländer, Wand. Bis zur Gefängnisabholung."],
+    ["1","Get Shirley's Rum","sf","","m","Shirley. Bis zum Start von «Tourist Trap». Zählt nicht für die Trophäe."],
+    ["1","Steal the Scooter","sf","","m","Shirley. Etwa einen Tag nach dem Rum. Belohnung: Shirleys Penumbra."],
+    ["1","Ring the Bell!","opt","J","tm","Cal im Rusty Anchor. Belohnung: T-Shirt und Cap. Vor «Swamped»."],
+    ["1","Clock Out","opt","J","tm","Lucia abholen, vor 16 Uhr beim Community Center. Anruf kommt nicht immer."],
+    ["1","Find the Lost Drugs","opt","","m","Vier Päckchen à etwa 900 $. Spätestens Kapitelende."],
+    ["1","Search the Dive Sites","sf","","","Kenton. Pausiert nach Kapitel 1 und kehrt zurück."],
+    ["1","Check in with Kenton","sf","","",""],
+    ["1","Catch a Bigger Fish","sf","","","Cal. Eigene Trophäe «Baited My Tackle»."],
+    ["1","Search for the Skunk Ape","sf","","s","Kirk. Nur nachts."],
+    ["1","Search for Tree Effigies","sf","","s","Kirk."],
+    ["1","Help Kirk Find Mr. Mangrove","sf","","s","Kirk. Nur nachts. Questreihe endet in Kapitel 2."],
+
+    ["2","What's in the Bag?","story","L","",""],
+    ["2","Ambulance Chaser","story","L","t","Eine Quelle führt es als optional: Das Ziel kann vor «Slam Dunk» verschwinden."],
+    ["2","Take Care of Jason","task","","",""],
+    ["2","Overnight Charges","story","","",""],
+    ["2","Just Moved In","story","L","",""],
+    ["2","Girls' Trip","story","L","","Direkt danach Vickis Tanz im Delights Cabaret ansehen."],
+    ["2","Moses","story","","",""],
+    ["2","New Look","task","","",""],
+    ["2","How Do I Look?","story","","",""],
+    ["2","Painkiller Supplier","story","","","Dunk meldet sich nach einer Wartezeit."],
+    ["2","Daily Driver","story","L","","Gratis Port-Gellhorn-Garage und App «Vice City Real Estate»."],
+    ["2","Behind on Payments","task","","","Lindas Miete (900 $, später 1080 $), danach Halskette zurück."],
+    ["2","Slam Dunk","story","","","Extra-Geld am Airstrip mitnehmen (unbestätigt)."],
+    ["2","Breakfast Run","story","","",""],
+    ["2","Coffee Break","story","","","Öffnet einen Meditationsplatz für Jason und Lucia."],
+    ["2","Prepare for Vice City","task","","",""],
+    ["2","Afternoon Delight","story","","","Entscheidung: tanzen oder nicht helfen."],
+    ["2","Checking Out","story","","p","Braucht alle anderen Hauptmissionen und 15 000 $. Motel ist danach weg."],
+    ["2","Hit Kingpin Bowling","opt","","","Alle drei Safe-Gegenstände mitnehmen."],
+    ["2","Impounded Vehicle","opt","L","","Lucias Auto zurückholen."],
+    ["2","Capri Cops","opt","","m","Geheimmission. CPD-Moreland-Schrotflinte aus dem Kofferraum nehmen."],
+    ["2","Veteran Hunted (Meet Bret)","sf","J","","Bret Vogel. Startet die Jagd-Questreihe."],
+    ["2","Bret's Target Decks","sf","","",""],
+    ["2","Check Out McKittrick Farm","sf","","s","Kyle."],
+    ["2","Collect Chemicals for Kyle","sf","","s","Kyle."],
+    ["2","Buddy? (Check on Kyle)","sf","","s","Kyle."],
+    ["2","Gellhorn's Missing Tourists","sf","","s","Alvan."],
+    ["2","Missing Person (Return to the Trophy Room)","sf","","s","Alvan."],
+    ["2","Steal Vehicles for Moses","sf","","",""],
+    ["2","Collect Moses' Gift","sf","","",""],
+    ["2","Thrillbillies (Check Out the Mud Club)","sf","","","Billy. Outfits angeblich nur bis «Checking Out»."],
+    ["2","Twist Wrist. Smash. Grab","sf","","","Billy."],
+    ["2","Mall Rats","sf","","","Billy."],
+    ["2","The Impaler (Steal the Impaler)","sf","","","Billy."],
+    ["2","Hometown Heroes","sf","","","Billy."],
+
+    ["3","Welcome to Vice City","story","","",""],
+    ["3","Dealer's Choice","story","J","","Entscheidung: strecken oder rein."],
+    ["3","Meet the Heders","story","","",""],
+    ["3","Dubious Provenance","story","","m","Halifax nicht abweisen, sonst fallen Teil 2 und 3 samt '32 Hustler weg."],
+    ["3","Mami Knows Best","story","L","",""],
+    ["3","South Leonida Real Estate","story","L","",""],
+    ["3","Here, Kitty Kitty","story","","",""],
+    ["3","Send Money to Lorena","task","","",""],
+    ["3","Encrypted Hard Drive","task","","",""],
+    ["3","Car Service","story","L","",""],
+    ["3","Send More Money to Lorena","task","","",""],
+    ["3","Top Billing","story","","",""],
+    ["3","Boobie Time","story","","",""],
+    ["3","First Impressions","story","","",""],
+    ["3","Caught Slipping","story","","",""],
+    ["3","Crosstown Traffic","story","","",""],
+    ["3","Credit Check","story","","",""],
+    ["3","Steal the Zorrusso for Randy","story","","",""],
+    ["3","Raul's Next Job","task","","",""],
+    ["3","Sinfrontera National Bank","story","","","Cartel Heist beginnt. Vorher 1010-Murals und Laptop-Rätsel erledigen."],
+    ["3","Security Expert","story","","",""],
+    ["3","Heist Planning","story","","",""],
+    ["3","Ride or Die","story","","",""],
+    ["3","Company Property","story","","",""],
+    ["3","The Missing Link","story","L","","Montys 1992-Pistole im Fotoraum."],
+    ["3","Safe Word","story","","",""],
+    ["3","Cooties","story","","",""],
+    ["3","Bricked Up","story","","","Rote Tasche (3500 $) im ersten Raum mitnehmen."],
+    ["3","Hidden Charges","story","","",""],
+    ["3","The Cartel Heist","story","","","Kapitelabschluss. Danach Auszug aus der Wohnung."],
+    ["3","1010 Murals (Snapmatic)","opt","","tm","Fünf Murals fotografieren: Cheetah 1010 und Southside-Storage-Garage."],
+    ["3","Boobies Laptop-Rätsel","opt","","m","Pfister Growler und Del-Rio-Garage (Code 92665). Vor dem Auszug."],
+    ["3","Join a Street Race","sf","","s","Yago."],
+    ["3","Bumper to Bumper (Mentor Yago)","sf","J","s","Yago."],
+    ["3","Race Against Yago","sf","","tms","Yago. Freeway Run wählen. Sofort starten."],
+    ["3","Brother to Brother (Back Up Yago)","sf","J","s","Yago."],
+    ["3","Climbing the Cellerichain (Teil 1–3)","sf","L","","Andy."],
+    ["3","Pay the Cellerica Fee","sf","L","","Andy."],
+    ["3","Peach! (Join the Cellerica Initiation)","sf","L","","Andy."],
+    ["3","Read the Label (Retrieve the Cellerica Van)","sf","L","","Andy."],
+    ["3","Puff Puff Pass (Meet at the Warehouse)","sf","L","","Andy."],
+    ["3","Yasmani's Jewelry Jobs","sf","","","Yasmani."],
+    ["3","Yasmani's ATM Jobs","sf","","","Yasmani. Überspringbar."],
+    ["3","Yasmani's Payday Loan Jobs","sf","","","Yasmani."],
+    ["3","Steal the Gold Blammer","sf","","","Yasmani. Überspringbar."],
+    ["3","Yasmani's Bank Jobs","sf","","","Yasmani. Überspringbar."],
+    ["3","That's Where the Money Is…","sf","","","Yasmani."],
+    ["3","Tail the Security Van","sf","","","Yasmani."],
+    ["3","Randy's Wish List","sf","","","Randy."],
+    ["3","Dale Mamba (Steal the Declasse Mamba GT)","sf","","","Randy."],
+    ["3","Mansion Thrax (Steal the Truffade Thrax)","sf","","","Randy."],
+    ["3","Delivery Day (Meet Randy)","sf","","","Randy."],
+    ["3","Collect the Tempesta","sf","","","Randy."],
+    ["3","Take Out Kitty Litter","sf","","","Tyrone."],
+    ["3","Spin On This (Shut Down the Labs)","sf","","","Tyrone."],
+    ["3","Dunk's Robbery Tips","sf","","","Dunk."],
+    ["3","The Unknown Stuntman","sf","","s","Papa Audacity."],
+    ["3","Trial by Tire","sf","","s","Papa Audacity."],
+    ["3","Quit Your Job. Sell Your House","sf","","s","Papa Audacity."],
+    ["3","AudaCity Stunts","sf","","s","Papa Audacity."],
+    ["3","Catching a Whale","sf","","s","Papa Audacity."],
+    ["3","The Audacity (Attend the Launch Party)","sf","","s","Papa Audacity."],
+    ["3","Maritime Dispute","sf","","","Kenton ist zurück."],
+
+    ["4","Ocean Beach","story","","p","Auszug aus der Bayside-Wohnung: Magazine und Laptop vorher erledigen."],
+    ["4","Another Life","story","L","",""],
+    ["4","Pool Day","story","","",""],
+    ["4","Company Cars","story","","","Gratis Thompson-Court-Garage (2 Plätze)."],
+    ["4","Lawyer Up","story","","","Danach kann «This Is a Free Call From…» auftauchen."],
+    ["4","It's a Date!","story","","",""],
+    ["4","Party Hard","story","","","Danach meldet sich Andrea wegen «Bad Driver!»."],
+    ["4","Heavy Lifting","story","","",""],
+    ["4","Pay Abe's Fee","task","","","75 000 $ über BuckMe, sonst geht die Story nicht weiter."],
+    ["4","Photo/Shoot","story","","",""],
+    ["4","Making Gainz","story","L","","Ab hier dürfen Jason und Lucia bis «VCIA Takedown» nicht gemeinsam auftreten."],
+    ["4","Blood Sweat and Gear","story","","",""],
+    ["4","Watch It","story","","",""],
+    ["4","Call Nate","task","","",""],
+    ["4","Cash Injections","story","L","",""],
+    ["4","Amateur Hour","story","L","",""],
+    ["4","Dirty Work","story","","",""],
+    ["4","Nate Will Be in Touch","task","","",""],
+    ["4","Too Much Baggage","story","J","",""],
+    ["4","Adventures in Babysitting","story","","",""],
+    ["4","Rafa's Kidnapping","story","","",""],
+    ["4","Fresh Evidence (Meet Dre'Quan)","story","J","",""],
+    ["4","Power Play","story","","","Vorher «Bad Driver!» erledigen."],
+    ["4","Child's Play","story","","",""],
+    ["4","Headliners","story","","",""],
+    ["4","Close Surveillance","story","J","",""],
+    ["4","Delivery Method","story","J","",""],
+    ["4","Team Building","story","L","",""],
+    ["4","Fully Catered","story","","",""],
+    ["4","Heist Plans in Place","task","","",""],
+    ["4","VCIA Takedown","story","","","LMG-6 von Francisco mitnehmen. Ajax-Gym-Bereich danach weg."],
+    ["4","Tie Up Loose Ends","task","","",""],
+    ["4","Call Valentina Back","task","","",""],
+    ["4","Sunset","story","","p","Meldung am Empfang: Y-Hotel-Suite weg, danach fünf Missionen ohne Freeroam."],
+    ["4","Starting From Zero","story","","",""],
+    ["4","Attend Eddie Acosta's Party","sf","","","Eddie Acosta. Nur solo. Entscheidung: zahlen oder ablehnen."],
+    ["4","Bad Driver! (Find Felipe)","opt","","m","Andrea. Töten: 20 000 $. Verschonen: «Collect Felipe's Gift». Vor «Power Play»."],
+    ["4","Collect Felipe's Gift","opt","","","Nur wenn du Felipe verschonst."],
+    ["4","This Is a Free Call From… (Pick up Shayna)","sf","L","tm","Shayna. Sofort annehmen, Frist unbekannt."],
+    ["4","The Last Mile: Passing the Torch","sf","J","s","Pilot Pete."],
+    ["4","The Last Mile: Backseat Pilot","sf","J","s","Pilot Pete."],
+    ["4","Pete's Deliveries: Southpoint Airfield","sf","J","s","Pilot Pete. Lieferungen mit Uhrzeit-Fristen."],
+    ["4","Pete's Deliveries: Avery Allen & Co.","sf","J","s","Pilot Pete."],
+    ["4","Deliver Packages","sf","J","s","Pilot Pete."],
+
+    ["5","Bird in the Hand","story","","",""],
+    ["5","Taking Liberties","story","","",""],
+    ["5","VC Baby","story","","",""],
+    ["5","Doggie Bag","story","","",""],
+    ["5","Operation Savage Glory","story","","","Gratis Garagen NE 15th Street und Pegassi Residences. Danach wieder Freeroam."],
+    ["5","Honest Abe","story","","",""],
+    ["5","Unfinished Business","story","","",""],
+    ["5","Pay Abe's Fee","task","","",""],
+    ["5","Protective Custody","story","","p","Startet mit «Meet Abe». Ein Ende hängt vom Sparguthaben (2 Mio. $) ab. Vorher speichern."],
+    ["5","The End of the Road","story","","","Finale. Danach zurück in den Freeroam kurz vor «Meet Abe»."],
+
+    ["A","The Final Flush (Meet at Frank's Waffles)","sf","","s","Dr. Merle."],
+    ["A","Retest Freddie's Defenses","sf","","s","Freddie."],
+    ["A","Bring Out the Chimp","sf","","","Dodos Rising."],
+    ["A","Sisters of the Sea (Help Free the Orca)","sf","","","Dodos Rising."],
+    ["A","Twin Flames (Shut Down the Fracking Site)","sf","","","Dodos Rising."],
+    ["A","Dodo Rise (Meet with the Dodos Contact)","sf","","","Dodos Rising."],
+    ["A","Scarlet Sun (Return to Scarlet)","sf","","","Scarlet."]
+  ];
+  M.forEach(function (m, i) { m.id = "k" + i; });
+
+  /* ---------- Missables ---------- */
+  var CATS = [["weapon","Waffen"],["vehicle","Fahrzeuge"],["clothing","Kleidung"],["collect","Magazine & Karten"],["mission","Missionen & Aktivitäten"],["money","Geld & Orte"],["garage","Garagen"]];
+  var STATUS = { confirmed: "Bestätigt", disputed: "Umstritten", claimed: "Behauptet" };
+  var MCH = [["1","Kapitel 1","Jason · Key Lento","Wendepunkt: «Tourist Trap»"],["2","Kapitel 2","Starlet Motel","Wendepunkt: «Checking Out»"],["3","Kapitel 3","Bayside-Wohnung","Wendepunkt: Auszug in «Ocean Beach»"],["4","Kapitel 4","Y Hotel","Wendepunkt: «Sunset»"],["5","Kapitel 5","Finale","Letzter Wendepunkt: «Meet Abe»"],["A","Immer","Kapitelübergreifend",""]];
+  var X = [
+    ["w1","1","weapon","Donnie's H&L .38","Einzigartiger Revolver im Kofferraum von Donnies Auto in «Don Gone». Einzigartige Waffen bleiben dir danach für immer.","Ende «Don Gone»","confirmed",0],
+    ["cl1","1","clothing","Donnies Aviator-Sonnenbrille","Im Trailer auf dem Regal an der Schlafzimmertür. Tragen, bis du an einer Garderobe bist.","Ende «Don Gone»","confirmed",0],
+    ["cl2","1","clothing","Rusty-Anchor-T-Shirt und -Cap","Belohnung für «Ring the Bell!». Cal schreibt vor «Swamped».","Start «Swamped» (spätestens Tourist Trap)","disputed",0],
+    ["cl3","1","clothing","Sonnenbrille für Lucia","Ein Paar auf dem mittleren Deck der Yacht in «Day Release».","Ende «Day Release»","confirmed",0],
+    ["cl4","1","clothing","Halskette für Lucia (475 $)","Juwelier The Siren's Chest nach «Feng Shui». Falls verpasst, in Kapitel 2 über Lindas Miete zurückholen.","Start «Tourist Trap»","confirmed",0],
+    ["cl5","1","clothing","Andys Jacke für Lucia","Mit Andy entkommen. Eine Quelle sagt, nicht verpassbar, eine andere setzt «Coming Home» als Frist.","Start «Coming Home»","disputed",0],
+    ["co1","1","collect","Macizo-Zigarren","Nach «Pipework» landet die Zigarrenkiste im Hof. Aufheben, bevor du gehst.","Verlassen von Mandys Haus","confirmed",0],
+    ["v1","1","vehicle","Shirleys Penumbra","Nach «Steal the Scooter» behalten und in eine Garage fahren.","Start «Tourist Trap»","confirmed",0],
+    ["v2","1","vehicle","Gratis Ganado-Retro-Umbau","Pro-Builds-Menü bei Coastal Auto Care in Key Lento, rund um «Just a Scratch».","Ende «Just a Scratch»","confirmed",1],
+    ["v3","1","vehicle","Jasons Autos und Upgrades","Persönliche Fahrzeuge samt Tuning sind am Kapitelende weg. Ab Kapitel 2 über Moses neu registrierbar.","Ende Kapitel 1","confirmed",0],
+    ["v4","1","vehicle","Dinka Enduro und Crest Kayak","Motorrad in der Einfahrt, Kajak hinter dem Haus.","Ende Kapitel 1","confirmed",1],
+    ["co2","1","collect","5 Magazine in Jasons Haus","Ashes of Glory, Lethal By Design, Orca, Off the Hook, Body Copy. Zweite Kopien laut Quellen unterschiedlich.","Ende Kapitel 1","confirmed",0],
+    ["m1","1","mission","Get Shirley's Rum","Rum aus Three Sheets Liquor. Fokus-Bonus, kein Trophäenbezug.","Start «Tourist Trap»","confirmed",0],
+    ["m2","1","mission","Steal the Scooter","Folgt etwa einen Tag nach dem Rum-Auftrag.","Start «Tourist Trap»","confirmed",0],
+    ["m3","1","mission","Find the Lost Drugs","Vier Päckchen à etwa 900 $.","Ende Kap. 1, evtl. «Clear Skies»","disputed",0],
+    ["m4","1","mission","Clock Out","Lucia ruft nach «Day Release» an. Vor 16 Uhr beim Community Center sein.","16:00 Spielzeit","confirmed",0],
+    ["m5","1","mission","Haus reparieren und Besorgungen","Treppe, Dach, Geländer, Wand; Blumen, Einkauf, Friseur.","Gefängnisabholung in «Coming Home»","confirmed",0],
+    ["m6","1","mission","Balkon-Meditation mit Lucia","Nach «Down to Earth». Trophäe «Positive Mental Attitude» laut neueren Guides nicht betroffen.","Ende Kapitel 1","confirmed",0],
+    ["m7","1","mission","Pipework und Clean Up After Donnie","Laut einzelnen Guides früh ablaufend.","kurz nach der Anfrage","claimed",0],
+    ["mo1","1","money","Fence Donnie","Drogen vor «Clear Skies» an ihn verkaufen.","Nach «Swamped»","disputed",0],
+    ["mo2","1","money","Bargeld, Floor Stash, BuckMe-Konto","Nur Family-Savings-Einlagen bis 5000 $ überleben.","Start «Tourist Trap»","confirmed",0],
+    ["mo3","1","money","Jasons Haus","Das Safehouse ist danach weg.","Ende Kapitel 1","confirmed",0],
+    ["mo4","1","money","Parrot-Stash hinter Three Sheets Liquor","Rund 2000 $ im Lüftungsschacht und einem kleinen Safe.","Ende Kapitel 1","claimed",0],
+    ["w2","2","weapon","CPD Moreland 850 Schrotflinte","Geheimmission «Capri Cops». Im Kofferraum liegen gelassen ist sie weg.","Ende der Mission","confirmed",0],
+    ["w3","2","weapon","Island Poacher FF-50","Nach «Manhunt» vom Jäger nehmen.","Verlassen von Hyde Island","confirmed",0],
+    ["w4","2","weapon","Schrotflinte auf dem Motelbett","In «Checking Out» im Zimmer.","Verlassen des Zimmers","claimed",0],
+    ["v5","2","vehicle","Wymans Dominator","Auf dem Motelparkplatz. Auslöser je nach Quelle unterschiedlich.","«Checking Out»","disputed",0],
+    ["co3","2","collect","2 Magazine im Motel","«Help Me Help You Help Me» (Rezeption), «The Wizard Wang» (Cafeteria).","«Checking Out»","confirmed",0],
+    ["co4","2","collect","Karte Vicki","Motelbüro, Bad. Zweite Kopie auf einem Southside-Dach.","«Checking Out»","disputed",0],
+    ["co5","2","collect","Karte Victor Maravilla","Kühlschrank in der Motelküche. Zweite Kopie in Ambrosia.","«Checking Out»","disputed",0],
+    ["co6","2","collect","Karte Bryson Powers","Waschküche des Motels.","«Checking Out»","claimed",0],
+    ["cl6","2","clothing","Thrillbillies-Outfits (Mud Club)","Erste Billy-Mission spielen und kaufen.","«Checking Out»","claimed",0],
+    ["m8","2","mission","Ambulance Chaser","Das Ziel kann mit dem Story-Fortschritt verschwinden.","Vor «Slam Dunk»","confirmed",0],
+    ["m9","2","mission","Vickis Tanz im Delights Cabaret","Direkt nach «Girls' Trip» ansehen.","Direkt nach «Girls' Trip»","confirmed",0],
+    ["m10","2","mission","Delights-Poolspiel","Eine Quelle schreibt, der Club öffne später wieder.","«Checking Out»","disputed",0],
+    ["mo5","2","money","Lindas Miete (900 $, später 1080 $)","Früh zahlen, Halskette zurück.","Vor «Checking Out»","confirmed",0],
+    ["mo6","2","money","Extra-Geld am Airstrip in «Slam Dunk»","Vor dem Wegfahren einsammeln.","Verlassen des Airstrips","claimed",0],
+    ["mo7","2","money","Starlet Motel","Safehouse weg mit «Checking Out».","«Checking Out»","confirmed",0],
+    ["w5","3","weapon","Montys 1992-Pistole","«The Missing Link», Fotoraum.","Ende der Mission","confirmed",0],
+    ["v6","3","vehicle","Pfister Growler (Vanessas Auto)","Laptop-Rätsel in der Bayside-Wohnung, Garage-Code 92665.","Cartel Heist oder Auszug","disputed",0],
+    ["v7","3","vehicle","Grotti Cheetah 1010","Snapmatic-Post lesen, fünf Murals fotografieren, an der Garage «1010» eingeben.","Vor dem Cartel Heist","disputed",0],
+    ["g1","3","garage","Del Rio Boulevard Garage","Über Vanessas Laptop. La Perle, neben Auntie's Place.","Cartel Heist oder Auszug","disputed",0],
+    ["g2","3","garage","Southside Storage","Belohnung für alle fünf 1010-Murals, mit Cheetah 1010.","Vor dem Cartel Heist","disputed",0],
+    ["co7","3","collect","2 Magazine in der Bayside-Wohnung","«Passion B.C.» (Badewanne), «Two Pricks in the Bush» (vor dem TV).","Ende Kapitel 3","confirmed",0],
+    ["m12","3","mission","Race Against Yago","Nach «Bumper to Bumper». Salton, «Freeway Run» wählen.","Sanduhr, Frist unbekannt","confirmed",0],
+    ["m13","3","mission","Halifax («Dubious Provenance»)","Nicht abweisen, sonst Teil 2 und 3 samt '32 Hustler weg.","Ende Kapitel 3","confirmed",0],
+    ["mo8","3","money","Rote Tasche in «Bricked Up»","3500 $ plus Bonus im ersten Raum.","Verlassen des Raums","confirmed",0],
+    ["mo9","3","money","Bayside-Wohnung","Safehouse weg mit dem Auszug.","Auszug «Ocean Beach»","confirmed",0],
+    ["w6","4","weapon","Francisco's LMG-6","Letzter Kampf in «VCIA Takedown», vor dem Van aufheben.","Ende «VCIA Takedown»","disputed",0],
+    ["v8","4","vehicle","Squalo-Boot am Washington Beach","Ob es nach Kapitel 4 bleibt, ist offen.","Ende Kapitel 4","disputed",1],
+    ["m14","4","mission","This Is a Free Call From…","Nur Lucia, nach «Lawyer Up». Bis etwa 6500 $ Beute.","Sanduhr, Frist unbekannt","confirmed",0],
+    ["m15","4","mission","Bad Driver! (Felipe)","Töten 20 000 $, verschonen führt zu «Collect Felipe's Gift».","Start «Power Play»","confirmed",0],
+    ["m16","4","mission","Three Plate Club (Ajax Gym)","Gym-Bereich danach nicht mehr nutzbar.","Start «VCIA Takedown»","confirmed",0],
+    ["m17","4","mission","Gemeinsame Auftritte Jason und Lucia","Von «Making Gainz» bis «VCIA Takedown» gesperrt, nicht verloren.","Vor «Making Gainz»","confirmed",0],
+    ["m18","4","mission","Speichern vor der Endentscheidung","Vor der letzten Mission von Kapitel 4 manuell speichern.","Letzte Mission Kap. 4","confirmed",0],
+    ["mo10","4","money","Y-Hotel-Suite","Weg mit der Meldung am Empfang.","«Sunset»","confirmed",0],
+    ["m19","5","mission","Endbedingung Sparguthaben","Ein Ende hängt vom Sparguthaben (2 Mio. $) ab.","Wahl bei «Protective Custody»","confirmed",0],
+    ["m20","5","mission","Letzter Wendepunkt «Meet Abe»","Nach dem Abspann zurück kurz davor. Beziehungswert wird eingefroren.","«Meet Abe»","confirmed",0],
+    ["m21","A","mission","Sanduhr-Aufträge sofort starten","Laufen über die Zeit oder den Story-Fortschritt ab.","Beim Auftauchen","confirmed",0],
+    ["m22","A","mission","Manuell speichern vor Wendepunkten","Keine Mission lässt sich wiederholen. 15 manuelle Slots.","Vor jedem Wendepunkt","confirmed",0],
+    ["m23","A","mission","Kriminalprofil «Irredeemable»","Dauerhaft, getrennt für Jason und Lucia.","Vor Erreichen","confirmed",0],
+    ["co8","A","collect","Magazine in Story-Gebäuden","Vor dem Verlassen jedes Gebäude prüfen.","Vor dem Verlassen","claimed",0]
+  ];
+
+  /* ---------- Garagen ---------- */
+  var GTYPES = { story: "Story-Belohnung", puzzle: "Rätsel / Sammelobjekt", edition: "Edition / Bonus" };
+  var GA = [
+    ["g-port","story","Port Gellhorn Station Garage","Port Gellhorn, nördlich von Moses' Werkstatt","1","Kap. 2: «Daily Driver»","Sicher",0],
+    ["g-thompson","story","Thompson Court Garage","Ocean Beach, Vice Beach","2","Kap. 4: «Company Cars»","Sicher",0],
+    ["g-ne15","story","NE 15th Street Garage","Stockyard, Vice City","2","Kap. 5: «Operation Savage Glory»","Sicher",0],
+    ["g-pegassi","story","Pegassi Residences Garage","Tequesta Retreat, Vice City","3","Kap. 5: «Operation Savage Glory»","Sicher",0],
+    ["g1","puzzle","Del Rio Boulevard Garage","La Perle, neben Auntie's Place","1","Kap. 3: Vanessas Laptop lösen, Code 92665","Cartel Heist oder Auszug",0],
+    ["g2","puzzle","Southside Storage","Salton, Vice City","1","Alle 5 Murals von 1010, mit Cheetah 1010","Vor dem Cartel Heist",0],
+    ["g-shore","edition","Shore Court Garage","Standort nicht belegt","k. A.","Vorbestellung","Dauerhaft",1],
+    ["g-paradise","edition","Paradise Garage","Watson Bay, nahe Grassrivers","k. A.","Ultimate Edition","Dauerhaft",1],
+    ["g-caledonia","edition","Caledonia Boulevard Garage","Crosstown, Vice City","1","GTA+ Mitgliedschaft","Dauerhaft",1]
+  ];
+
+  /* ---------- Fahrzeuge: Name|Klasse|Speed|Beschl.|Strasse|Gelände|Stärke|Ära ---------- */
+  var VRAW = `Progen Emerus|Super|8.3|8.3|8.4|3.4|3|2010s
+Pegassi Vitello|Super|8.2|8.4|8.2|3.8|3|2010s
+Piccia Furia|Super|7.8|8.2|7.3|3.6|3|2020s
+Bravado Gauntlet Hellfire|Muscle|7.8|7.8|5.7|3.6|3|2010s
+Pfister Comet S2|Sports|7.7|8|7.6|3.6|3|2020s
+Pegassi Tempesta|Super|7.6|7.8|6.9|3.8|3|2010s
+Grotti Itali RSX|Super|7.5|8.1|7|3.8|3|2020s
+Granforma Zorrusso|Super|7.5|7.8|7.1|3.8|3|2010s
+Pfister Neon|Sports|7.1|7.4|5.9|3.9|3|2020s
+Twinstripe Vigero|Standout|7.1|7.1|5.6|3.4|3|
+Invetero Coquette D10|Sports|7|7.5|6.5|3.6|3|2020s
+Albany V-STR|Sedan|7|7.2|4.5|4.5|3|2010s
+Principe Alvino V1|Motorcycle|6.9|7.9|7.9|2.3|4|2020s
+Coil Raiden|Sedan|6.7|7.7|4.7|4.5|3|2010s
+Nagasaki Carbon RS|Motorcycle|6.7|7.7|7.6|2.3|4|2010s
+Declasse Vigero ZX Convertible|Muscle|6.6|6.8|5.4|3.9|3|2010s
+Übermacht Cypher|Coupe|6.5|7.2|4.9|4.5|3|2020s
+Ocelot Jugular|Sedan|6.5|7.3|5.8|4.5|3|2010s
+Grotti Carbonizzare|Sports|6.3|7.1|6|3.6|3|2010s
+Vapid Dominator GT|Muscle|6.3|6.8|5.7|3.9|3|2020s
+Invetero Coquette|Sports|6.1|6.8|5.5|3.9|3|2010s
+'88 Pfister Comet|Sports|6.1|6.4|6.5|4|3.7|1980s
+Benefactor Schafter V12|Sports|6|6.6|4.5|4.5|3|2000s
+Buckingham Windsor Drop|Coupe|6|6.9|4.7|4.3|3|2010s
+Pegassi Toros|SUV|6|7|4.6|5.1|3|2010s
+Bravado Banshee|Sports|6|6.3|5.8|3.8|3|2000s
+'64 Invetero Coquette|Muscle|5.9|5.7|3.3|4.4|3|1960s
+Schyster PMP 700|Sedan|5.8|6.4|4.3|4.5|3|2010s
+Vapid Dominator ASP|Muscle|5.7|6.2|4.6|4.4|3|2000s
+Principe Esskey|Motorcycle|5.7|6.8|6.5|3.1|4|2010s
+Vapid Dominator|Muscle|5.6|6|4.4|3.9|3|2000s
+Emperor Vectre|Coupe|5.6|6.5|5.1|4.5|3|2020s
+'19 Bravado Buffalo|Sedan|5.5|6.4|4.7|4.4|3|2010s
+Pfister Growler|Sports|5.5|6.3|6.8|3.9|3|2020s
+'90 Annis Elegy|Coupe|5.5|6.4|4.9|3.9|3|1990s
+'50 Albany Hermes|Muscle|5.5|6.1|3.8|4.5|3|1950s
+Karin Intruder|Sedan|5.5|5.8|3.8|4.5|3|2000s
+Buckingham Jubilee|SUV|5.4|6.1|4.4|5.1|3|2020s
+Pfister Astron|SUV|5.3|6.5|5.1|4.5|3|2020s
+Gallivanter Baller ST-D|SUV|5.3|6.4|4.2|5|3|2020s
+Obey 8F Drafter|Coupe|5.3|6.6|5|4.5|3|2010s
+Fathom FR36|Coupe|5.3|5.8|4.2|4.5|3|2000s
+Maibatsu Penumbra|Coupe|5.3|5.7|4.2|4.3|3|2000s
+Dinka Chavos XS|Sedan|5.2|5.7|3.9|4.2|3|2010s
+'72 Declasse Tulip|Muscle|5.1|4.8|3.4|3.9|3|1970s
+Gallivanter Baller|SUV|5.1|6.2|4.4|5|3|2010s
+'65 Vapid Dominator|Muscle|5.1|5.6|3.7|4.5|3|1960s
+'72 Declasse Picador|Muscle|5.1|4.8|3.4|4.4|3|1970s
+'67 Vapid Dominator Buggy|Off-Road|5|6.1|3.5|6.7|3|1960s
+'98 Karin Feroci|Sedan|5|5.4|4|4.5|3|1990s
+Dinka Sugoi|Sedan|5|5.8|4.3|4.3|3|2020s
+Emperor Sultan|Sports|4.9|6.1|4.4|4.5|3|2000s
+'72 Western Cliffhanger|Motorcycle|4.9|5.8|5.4|7.7|4|1970s
+Western Sovereign 107|Motorcycle|4.9|5.8|5.8|3.1|4|2010s
+Übermacht Apoc|Coupe|4.8|5.4|4.3|4.1|3|2000s
+Vapid Lowline|Sedan|4.8|5.6|4.5|4.4|3|2010s
+Benefactor Schafter S|Sedan|4.8|5.7|4.4|4.5|3|2010s
+Obey Tailgater S|Sedan|4.8|5.9|4.4|4.5|3|2010s
+Willard Transient|Sedan|4.8|5.2|3.9|4.3|3|2010s
+'93 Dundreary Arcturus|Coupe|4.7|5|3.6|4.4|3|1990s
+'70 Vapid Ganado|Muscle|4.7|5.3|3.6|4.5|3|1970s
+Albany Cavalcade XL|SUV|4.7|5.8|4.2|5|3|2020s
+Benefactor Dubsta|SUV|4.7|5.5|3.9|5|3|2000s
+'90 Willard Lasso|Coupe|4.7|4.9|3.7|4.2|3|1990s
+Übermacht Rebla GTS|SUV|4.7|5.8|4.5|5|3|2010s
+Obey Animus|Sedan|4.6|5.6|4.4|4.4|3|2020s
+'85 Dinka Blista|Coupe|4.5|4.7|3.8|4.2|3|1980s
+Karin Contender|Pickup|4.5|5.5|3.4|6.7|3|2010s
+Bravado Sojourn|Van|4.5|4.8|3.9|4.1|3|2010s
+'95 Declasse Impaler SZ|Sedan|4.5|4.8|3.8|4.2|3|1990s
+'82 Imponte Ruiner|Coupe|4.5|4.6|3.7|4.1|3|1980s
+Karin Vivanite|Van|4.5|4.2|4|3.7|3|2020s
+'98 Vapid Stanier|Sedan|4.5|4.6|4|4.2|3|1990s
+Vapid Stanier G2|Sedan|4.5|4.7|4.2|4.3|3|2000s
+Karin Asterope GZ|Sedan|4.4|4.5|3.4|4.2|3|2000s
+'74 Declasse Vamos|Muscle|4.4|3.9|3.3|3.7|3|1970s
+Dundreary Landstalker XL|SUV|4.4|5.2|3.9|5|3|2020s
+Canis Mesa|SUV|4.4|5.4|3.2|6.7|3|2020s
+Benefactor XLS|SUV|4.4|5.3|4.2|4.8|3|2010s
+Western Zombie Bobber|Motorcycle|4.4|5.3|5.5|2.9|4|2000s
+Western Nightblade|Motorcycle|4.4|5.9|5.8|3|4|2010s
+Declasse Akane|Coupe|4.3|5|3.5|4.3|3|2010s
+Vapid Aleutian|SUV|4.3|5.1|4.3|4.8|3|2010s
+'77 Imponte Phoenix|Muscle|4.3|4.7|3.4|4.3|3|1970s
+BF Greta|Sedan|4.3|4.7|4.1|4.3|3|2010s
+'85 Karin Futo|Coupe|4.3|4.5|3.5|4.2|3|1980s
+Bravado Gresley XT|SUV|4.3|5.6|4|4.9|3|2010s
+Declasse Yosemite 1500|Pickup|4.3|4.5|3.7|4.7|3|2000s
+Bravado Bison|Pickup|4.2|4.6|3.8|5|3|2000s
+Bravado Bogan|Sedan|4.2|4.1|3.3|4|3|2000s
+'84 Declasse Bobcat XL|Pickup|4.2|4.7|3.2|4.9|3.2|1980s
+Vapid Caracara 4x4|Pickup|4.2|5.1|3.3|6.7|3|2010s
+'95 Bravado Bison 900|Pickup|4.1|4.6|2.8|6.7|3|1990s
+'92 Willard Grouse|Sedan|4.1|3.8|3.1|3.6|3|1990s
+Bravado Bison 1800|Pickup|4|4.7|3.2|4.7|3|1990s
+Declasse Granger 3600LX|SUV|4|4.5|3.8|4.4|3|2010s
+Vapid Reclaimer|Pickup|4|5.3|3.2|6.7|3|2010s
+Albany Primo|Sedan|4|4.1|3|4.1|3|2000s
+Vapid Montagne|SUV|4|4.6|4|4.8|3|2010s
+'72 Dinka Enduro|Motorcycle|3.9|5.7|5.2|7.6|4|1970s
+Maibatsu Manchez|Motorcycle|3.9|5.8|5.2|7.7|4|2010s
+Maibatsu Sanchez|Motorcycle|3.9|5.9|5.2|7.7|4|2000s
+'84 Karin Rebel|Pickup|3.8|4.4|3.4|6.5|3|1980s
+'81 Declasse Walton|Pickup|3.8|3.8|3.6|4.2|3|1980s
+Vapid Montagne XL|SUV|3.8|3.7|3.5|4.2|3|2000s
+Fruit Outlet Walton|Standout|3.8|3.8|3.6|4.2|3|
+Bravado Dorado|SUV|3.7|3.6|3.1|6.7|3|2000s
+'78 Declasse Tulip M-100|Muscle|3.7|3.7|3.2|3.8|3|1970s
+Canis Kamacho|SUV|3.7|4.7|3.4|6.7|3|2010s
+'67 Declasse Yosemite|Muscle|3.7|3.5|3.4|4.2|3|1960s
+Karin Allander|SUV|3.6|4.4|3.9|4.6|3|2010s
+Vapid Shifter|Van|3.6|4.2|3.6|3.3|3|2020s
+Declasse Granger|SUV|3.6|4|3.7|4.2|3|2000s
+Vapid Sandking XL|Pickup|3.6|4.3|3.4|4.6|3|2010s
+Vapid Sandking XT|Pickup|3.6|4.3|3|4.6|3|2020s
+LCC Avarus|Motorcycle|3.6|4.7|4.8|2.7|4|2000s
+Shrimp and Save Shifter|Standout|3.6|4.2|3.6|3.3|3|
+Bravado Bison 3800|Pickup|3.5|4.1|3.3|4.5|3|2010s
+Vapid Montagne Pickup|Pickup|3.5|4.3|3.8|4.4|3|2010s
+'98 Declasse Burrito|Van|3.4|3.8|3.4|3.3|3|1990s
+Vapid Speedo|Van|3.4|3.6|3.1|3.6|3|2010s
+Mer-Can Outlaw|Off-Road|3.3|5.8|3.2|8.4|3.5|2010s
+'85 Albany Emperor|Sedan|3.3|3|2.7|3.3|3|1980s
+Vapid Rumpo|Van|3.2|3.7|3.1|3.3|3|2000s
+'32 Vapid Hustler|Coupe|3.2|2.7|3.3|3|3|1930s
+'79 Bravado Youga XL|Van|3.2|3.1|3.2|3.3|3|1970s
+HVY Wastelander|Off-Road|3.1|3.8|2.6|7|3.5|2010s
+'86 Declasse Rancher|Pickup|3.1|3.1|3.1|6.6|3|1980s
+'95 Annis Hellion|SUV|3.1|3.4|3|6.7|3|1990s
+Declasse Ambulance|Emergency|3|2.6|2.9|2.9|3|1990s
+'55 Declasse Bobcat 500|Muscle|3|2.6|3.1|2.8|3|1950s
+Vapid Shuttle|Van|2.9|3.1|3.6|3.1|3|2010s
+Declasse D7700|Truck|2.9|2.6|2.7|2.9|3|2000s
+Nagasaki Street Blazer|Motorcycle|2.8|5.4|3.4|7.5|4|2010s
+Dinka Verus|Motorcycle|2.8|4.6|3.3|7.1|4|2010s
+'82 Canis Crawler|SUV|2.7|3|3.3|6.6|3|1980s
+Brute Rental Bus|Transport|2.7|2.4|2.8|3|3|2000s
+Brute Boxville|Van|2.6|2.7|2.7|3.4|3|2000s
+'70 Vapid Reclaimer|Pickup|2.6|2.5|2.9|3.6|3|1970s
+Nagasaki Nimbe|Motorcycle|2.6|3.5|3.6|1.7|4|2010s
+Taci Ragno|Motorcycle|2.6|3.6|3.6|1.8|4|2010s
+Vapid Guardian TX2|Truck|2.6|2.1|2.6|3.4|3|2010s
+Maibatsu Iota|Truck|2.6|2.2|2.6|3|3|2000s
+Maibatsu Mule|Truck|2.6|1.9|2.5|2.8|3|2000s
+MTL Packer|Truck|2.6|1.7|2.2|2.5|3|2000s
+'83 Willard Moocher|Van|2.5|1.4|2.8|2.6|3|1980s
+MTL Pumper|Emergency|2.5|1.8|2.1|2.9|3|2000s
+'78 Osprey Journey|Van|2.4|1.8|2.5|2.3|3|1970s
+'95 Willard Trotter|Van|2.4|1.6|2.8|2.6|3|1990s
+'97 Interstate Benson|Truck|2.4|1.7|2.6|2.5|3|1990s
+Jobuilt Rubble|Truck|2.4|2|2.9|2.8|3|2000s
+Brute Police Riot|Emergency|2.4|2|2.8|2.6|4.4|2000s
+Benefactor Spritz|Van|2.3|2.2|2.8|2.7|3|2010s
+Cartright Biff|Truck|2.2|1.7|2.7|2.7|3|2000s
+Whiffler Bus|Transport|2.1|1.4|2.1|2.4|3|2020s
+Cartright Hauler|Truck|2.1|1.4|2.3|2.5|3|2000s
+Mer-Can Blast|Off-Road|2|3.4|2.5|6.5|3.5|2020s
+Whiffler Dashound|Transport|2|1.3|2.1|2.5|3|2000s
+'81 Jobuilt Phantom Custom|Truck|2|1.5|2.2|2.5|3|1980s
+Jobuilt MB2-10|Truck|1.8|1.4|2.2|2.2|3|2000s
+Bravado Swamp Blaster|Off-Road|1.7|2.9|2.1|5.9|3.5|2000s
+Shift-E Fan-E|Motorcycle|0.7|0.2|1.1|1.3|4|2010s
+Maibatsu Boomazoom|Motorcycle|0.2|0.1|0.2|0.7|4|2000s
+Tuff BMX|Bicycle||||||2010s
+Walter Cruiser|Bicycle||||||1970s
+Del Perro Erode|Bicycle||||||2010s
+Del Perro Scorcher|Bicycle||||||2010s
+Dinka Double-T|Motorcycle||||||2000s
+Walter Lombike|Motorcycle||||||2020s
+Benefactor Schutzen|Coupe||||||2010s
+Vapid Marshall|Off-Road||||||2020s
+'74 Bravado Youga|Van||||||1970s
+Taxi|Transport||||||2000s
+Hulls Seacab|Transport||||||2010s
+Dingus Garda|Emergency||||||2000s
+Kyle's Mallard|Standout||||||
+Airgator Airboat 09|Boat||||||2010s
+Seashark Azure|Boat||||||2010s
+Calder CB69|Boat||||||2010s
+Clarion|Boat||||||2010s
+Dingus Como|Boat||||||2010s
+Hulls Flatdeck|Boat||||||2000s
+Rugger Fortune|Boat||||||1950s
+Rugger Hemming|Boat||||||1980s
+Seashark Hydroblast|Boat||||||2010s
+Crest Kayak|Boat||||||2020s
+Calder Marquis|Boat||||||2000s
+Dingus Nepa|Boat||||||2010s
+Lure Predator L208|Boat||||||2010s
+Lure Predator L35P|Boat||||||2000s
+Bombora S23 CCS|Boat||||||2010s
+Hulls Sea Enchantress|Boat||||||1990s
+Seashark Sedna|Boat||||||2010s
+Calder Shasa|Boat||||||2010s
+Shitzu Squalo|Boat||||||2000s
+Nagasaki Tao|Boat||||||2020s
+Calder Torlan|Boat||||||2020s
+Calder Yakuruna|Boat||||||2010s
+Blade 500|Boat||||||2010s
+Rugger Cretacean|Boat||||||1990s
+Calder Dibnah|Boat||||||2010s
+Hulls Pontoon|Boat||||||2010s
+Rugger Rhode|Boat||||||2010s
+Speeder 700 GT|Boat||||||2010s
+Bottcher O15A|Aircraft||||||2010s
+Mammoth Dodo|Aircraft||||||1940s
+Bottcher Duster|Aircraft||||||1930s
+Lapwing Mallard|Aircraft||||||1990s
+Lapwing Mammatus|Aircraft||||||1960s
+Buckingham Maverick|Aircraft||||||2010s
+Nagasaki Sea Sparrow|Aircraft||||||1990s
+Lapwing 300-H|Aircraft||||||1990s
+Lapwing Streamer 216-C|Aircraft||||||1960s
+Buckingham Volatus|Aircraft||||||2010s
+Hauners APC|Military||||||2000s
+Bottcher Buzzard|Military||||||1980s
+Hauners Cargobob|Military||||||2000s
+Hauners P-996 Lazer|Military||||||1970s
+'92 Mammoth Patriot|Military||||||1990s
+Hauners Rhino Tank|Military||||||2000s
+Buckingham Valkyrie|Military||||||1950s
+HVY Airtug|Utility||||||1990s
+Maibatsu Caddy|Utility||||||2000s
+Lifta|Utility||||||2010s
+Brute Ripley|Utility||||||2000s
+TH42 Telehandler|Utility||||||2010s
+'80 Interstate Yankee|Utility||||||1980s
+HVY Bulldozer|Industrial||||||2010s
+B3000 Excavator|Industrial||||||1980s
+Stanley Furrow TC 2350|Industrial||||||2010s
+'99 Jack Sheepe Fieldmaster|Industrial||||||1990s`;
+  var CLS = {
+    Super: ["Supersportwagen","vehicle"], Sports: ["Sportwagen","vehicle"], Muscle: ["Muscle-Car","vehicle"], Coupe: ["Coupé","vehicle"], Sedan: ["Limousine","vehicle"],
+    SUV: ["SUV","vehicle"], Pickup: ["Pick-up","truck"], "Off-Road": ["Offroad","truck"], Van: ["Van","truck"], Truck: ["Lastwagen","truck"], Transport: ["Transport","truck"],
+    Emergency: ["Einsatzfahrzeug","truck"], Motorcycle: ["Motorrad","bike"], Bicycle: ["Velo","bike"], Standout: ["Standout (Einzelstück)","star"],
+    Boat: ["Boot","boat"], Aircraft: ["Luftfahrzeug","plane"], Military: ["Militär","plane"], Utility: ["Nutzfahrzeug","truck"], Industrial: ["Baumaschine","truck"]
+  };
+  var V = VRAW.split("\n").map(function (l) {
+    var p = l.split("|");
+    function n(x) { return x === "" || x === undefined ? null : parseFloat(x); }
+    return { name: p[0], cls: p[1], sp: n(p[2]), ac: n(p[3]), rd: n(p[4]), of: n(p[5]), st: n(p[6]), era: p[7] ? p[7].replace("s", "er") : "" };
+  });
+
+  /* ---------- BuckMe Sparziele ---------- */
+  var TIERS = [[5000,"5k","Buckin' Broke"],[10000,"10k","BuckeDry"],[100000,"100k","BuckMe Gold"],[500000,"500k","Premium"],[1000000,"1M","Rich as Buck"],[2000000,"2M","Endziel"]];
+  var SAVE = [
+    { id: "sv1", label: "Kap. 1", from: ["1","Buck Me"], until: ["1","Tourist Trap"], target: 5000, tier: "Buckin' Broke",
+      text: "Family Savings ist in Kapitel 1 auf <strong>5000 $</strong> begrenzt (Konto-Limit danach 15 000 $). Mit «Tourist Trap» gehen Bargeld, Konto-Guthaben und Floor Stash verloren: Zahle die 5000 $ ein und gib den Rest für Dauerhaftes aus, nicht für Fahrzeug-Tuning.",
+      reserve: "" },
+    { id: "sv2", label: "Kap. 2", from: ["2","What's in the Bag?"], until: ["2","Checking Out"], target: 10000, tier: "BuckeDry",
+      text: "Ab <strong>10 000 $</strong> steigt das Konto-Limit auf 100 000 $, dazu 20 % Rabatt auf RydeMe-Fahrten. Die Obergrenze für Family Savings steigt im Kapitel mit den Missionen, die genauen Beträge sind nicht belegt. Zahle ein, was das Spiel zulässt.",
+      reserve: "Behalte mindestens 15 000 $ auf dem Konto für «Checking Out» und Geld für Lindas Miete. Family Savings lässt sich nie abheben." },
+    { id: "sv3", label: "Kap. 3", from: ["3","Welcome to Vice City"], until: ["4","Ocean Beach"], target: 100000, tier: "BuckMe Gold",
+      text: "Gold bei <strong>100 000 $</strong>: Konto-Limit 500 000 $ und 20 % Rabatt auf Garagen. Erreiche das vor dem Kauf der acht Garagen. Ein Guide meldet, schon vor dem Cartel Heist 500 000 $ eingezahlt zu haben.",
+      reserve: "Behalte Geld für Garagen und Fahrzeug-Registrierungen." },
+    { id: "sv4", label: "Kap. 4", from: ["4","Ocean Beach"], until: ["4","Sunset"], target: 1000000, tier: "Rich as Buck", guess: true,
+      text: "Premium (Konto-Limit 2 Mio. $, 10 % auf Lackierungen) gibt es laut einem Guide zu Beginn von Kapitel 4 automatisch. Die nächste Stufe «Rich as Buck» liegt bei <strong>1 Mio. $</strong>. Die Obergrenze in Kapitel 4 ist nicht belegt, das Ziel ist ein Richtwert.",
+      reserve: "75 000 $ für «Pay Abe's Fee» auf dem Konto lassen, sonst geht die Story nicht weiter." },
+    { id: "sv5", label: "Kap. 5", from: ["5","Bird in the Hand"], until: ["5","Protective Custody"], target: 2000000, tier: "Endziel",
+      text: "<strong>2 Mio. $</strong> in Family Savings sind eine Voraussetzung für das beste Ende. Halte «Meet Abe» zurück, bis der Betrag inklusive Zinsen erreicht ist.",
+      reserve: "Geld für «Pay Abe's Fee» in Kapitel 5 auf dem Konto lassen (Betrag nicht belegt)." }
+  ];
+  var ORDER = M.filter(function (m) { return m[0] !== "A" && (m[2] === "story" || m[2] === "task"); });
+  function oidx(ref) { for (var i = 0; i < ORDER.length; i++) if (ORDER[i][0] === ref[0] && ORDER[i][1] === ref[1]) return i; return -1; }
+  SAVE.forEach(function (s) { s.fi = oidx(s.from); s.ui = oidx(s.until); });
+  var saveView = null, amount = null;
+  var narrow = window.matchMedia && window.matchMedia("(max-width: 700px)").matches;
+  var saveOpen = !narrow;
+  try { var a = localStorage.getItem(KEY + "-amt"); if (a) amount = parseFloat(a); } catch (e) {}
+  function money(n) { return n >= 1000000 ? (n / 1000000).toLocaleString("de-CH") + " Mio. $" : n.toLocaleString("de-CH") + " $"; }
+  function pos(n) { var lo = Math.log10(1000), hi = Math.log10(2000000); return Math.max(0, Math.min(100, (Math.log10(Math.max(n, 1000)) - lo) / (hi - lo) * 100)); }
+  function curIndex() { for (var i = 0; i < ORDER.length; i++) if (!done[ORDER[i].id]) return i; return ORDER.length; }
+  function autoStage(ci) { for (var i = 0; i < SAVE.length; i++) if (ci <= SAVE[i].ui) return i; return SAVE.length - 1; }
+
+  function renderSave() {
+    var ci = curIndex(), ai = autoStage(ci), si = saveView === null ? ai : saveView, s = SAVE[si];
+    var next = ORDER[Math.min(ci, ORDER.length - 1)];
+    var left = s.ui - ci, ok = !!done[s.id];
+    var status = "";
+    if (si === ai) {
+      if (ci >= ORDER.length) status = ok ? '<div class="save-alert ok">' + svg("check") + 'Story abgeschlossen. Endziel bestätigt.</div>' : '<div class="save-alert">' + svg("warn") + 'Story abgeschlossen, Endziel nicht bestätigt.</div>';
+      else if (ci < s.fi) status = '<div class="save-note">BuckMe wird mit der Mission «Buck Me» freigeschaltet. Bis dahin nichts zu tun.</div>';
+      else if (left === 0 && !ok) status = '<div class="save-alert">' + svg("warn") + 'Nächste Mission ist «' + esc(s.until[1]) + '». Jetzt einzahlen und bestätigen, bevor du sie startest.</div>';
+      else if (ok) status = '<div class="save-alert ok">' + svg("check") + 'Bestätigt: alles eingezahlt für diesen Abschnitt.</div>';
+    }
+    var stagesHtml = SAVE.map(function (t, i) {
+      var c = !!done[t.id], past = i < ai;
+      return '<div class="stage' + (i === si ? " cur" : "") + '"><div class="sh"><button type="button" data-sview="' + i + '" aria-label="Sparziel ' + t.label + ' anzeigen">' + t.label + '</button><span class="sv">' + money(t.target) + '</span></div>' +
+        '<span class="sd">bis «' + esc(t.until[1]) + '»' + (past && !c ? " · verpasst?" : "") + '</span>' +
+        '<button type="button" class="conf" data-save="' + t.id + '" aria-pressed="' + c + '">' + svg(c ? "check" : "money") + (c ? "Eingezahlt" : "Als eingezahlt markieren") + '</button></div>';
+    }).join("");
+    var ticks = TIERS.map(function (t) { var hit = amount !== null && amount >= t[0]; return '<span class="tick' + (hit ? " hit" : "") + '" style="left:' + pos(t[0]) + '%" title="' + t[2] + ' ' + money(t[0]) + '"><span>' + t[1] + '</span></span>'; }).join("");
+    $("save").className = "save" + (saveOpen ? "" : " compact");
+    $("save").innerHTML =
+      '<div class="save-top">' +
+        '<div class="blk"><span class="lbl">' + svg("money") + 'BuckMe-Sparziel ' + (saveView === null ? "· automatisch" : "· manuell") + '</span><span class="save-goal">' + money(s.target) + '<small>' + esc(s.tier) + (s.guess ? " · Richtwert" : "") + '</small></span></div>' +
+        '<div class="blk"><span class="lbl">' + svg("hourglass") + 'Einzahlen vor</span><span class="save-dl">«' + esc(s.until[1]) + '» <em>' + (si === ai && ci >= s.fi && ci < ORDER.length ? (left > 0 ? "noch " + left + " Mission" + (left === 1 ? "" : "en") : "ist die nächste Mission") : "") + '</em></span></div>' +
+        (si === ai && ci < ORDER.length ? '<div class="blk"><span class="lbl">' + svg("story") + 'Aktuelle Mission</span><span class="save-dl">' + esc(next[1]) + '</span></div>' : "") +
+        '<label class="amt"><span class="lbl">Mein Stand</span><input id="amt" type="number" min="0" step="1000" inputmode="numeric" placeholder="z. B. 5000" value="' + (amount !== null ? amount : "") + '" aria-label="Aktueller Stand Family Savings in Dollar"></label>' +
+      '</div>' +
+      '<div class="scale" aria-hidden="true"><div class="track"><i style="width:' + (amount !== null ? pos(amount) : 0) + '%"></i></div>' + ticks + '<span class="needle" style="left:' + pos(s.target) + '%"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16l-8 12z"/></svg><b></b></span></div>' +
+      status +
+      '<p class="save-note">' + s.text + (s.reserve ? ' <strong>Reserve:</strong> ' + esc(s.reserve) : "") + '</p>' +
+      '<div class="save-row"><button type="button" class="conf big" data-save="' + s.id + '" aria-pressed="' + ok + '">' + svg(ok ? "check" : "money") + (ok ? "Alles eingezahlt – bestätigt" : "Ziel erreicht / alles eingezahlt") + '</button>' +
+        (saveView !== null ? '<button type="button" class="chip auto" data-sview="auto">Zurück zur aktuellen Mission</button>' : "") +
+        '<button type="button" class="chip save-toggle" data-stoggle="1" aria-expanded="' + saveOpen + '">' + (saveOpen ? "Weniger ▴" : "Details ▾") + '</button></div>' +
+      '<div class="stages">' + stagesHtml + '</div>';
+    var inp = $("amt");
+    function readAmt() { var v = parseFloat(inp.value); amount = isNaN(v) ? null : Math.max(0, v); }
+    inp.addEventListener("input", function () {
+      readAmt();
+      var box = $("save"), fill = box.querySelector(".track i");
+      fill.style.width = (amount !== null ? pos(amount) : 0) + "%";
+      var ts = box.querySelectorAll(".tick");
+      for (var i = 0; i < ts.length; i++) ts[i].classList.toggle("hit", amount !== null && amount >= TIERS[i][0]);
+    });
+    inp.addEventListener("change", function () {
+      readAmt();
+      try { if (amount === null) localStorage.removeItem(KEY + "-amt"); else localStorage.setItem(KEY + "-amt", String(amount)); } catch (e) {}
+      renderSave();
+    });
+  }
+  function bmTag(m) {
+    for (var i = 0; i < SAVE.length; i++) if (SAVE[i].until[0] === m[0] && SAVE[i].until[1] === m[1])
+      return done[SAVE[i].id] ? '<span class="tag bm-ok">' + svg("money") + 'BuckMe erledigt</span>' : '<span class="tag bm-open">' + svg("money") + 'Vorher BuckMe: ' + money(SAVE[i].target) + '</span>';
+    return "";
+  }
+
+  /* ---------- State ---------- */
+  var S = {
+    kap: { q: "", chap: "all", type: {}, ch: {}, open: false, miss: false },
+    miss: { q: "", chap: "all", cat: {}, status: {}, open: false, urgent: false, ult: true },
+    gar: { type: {}, open: false, ult: true },
+    veh: { q: "", cls: {}, stats: true, sort: "sp", dir: -1 }
+  };
+  var tab = "kap";
+  try { var h = location.hash.replace("#", ""); if (["kap","miss","gar","veh"].indexOf(h) > -1) tab = h; } catch (e) {}
+
+  function tagsFor(m) {
+    var t = "";
+    if (m[2] !== "story") t += '<span class="tag">' + TYPES[m[2]] + '</span>';
+    if (m[3] === "J") t += '<span class="tag jason">Nur Jason</span>';
+    if (m[3] === "L") t += '<span class="tag lucia">Nur Lucia</span>';
+    if (m[4].indexOf("p") > -1) t += '<span class="tag ponr">' + svg("warn") + 'Wendepunkt</span>';
+    if (m[4].indexOf("t") > -1) t += '<span class="tag dl">' + svg("hourglass") + 'Zeitlich begrenzt</span>';
+    if (m[4].indexOf("m") > -1) t += '<span class="tag miss">Verpassbar</span>';
+    if (m[4].indexOf("s") > -1) t += '<span class="tag sf">' + svg("trophy") + 'Strangers & Freaks</span>';
+    t += bmTag(m);
+    return t;
+  }
+  function checkbox(id, label) { return '<label class="chk"><input type="checkbox" data-check="' + id + '"' + (done[id] ? " checked" : "") + ' aria-label="' + esc(label) + ' erledigt"><span class="box">' + svg("check") + '</span></label>'; }
+
+  function renderTabs() {
+    var kn = M.filter(function (m) { return done[m.id]; }).length;
+    var xn = X.filter(function (x) { return done[x[0]]; }).length;
+    var gn = GA.filter(function (g) { return done[g[0]]; }).length;
+    var defs = [["kap","Kapitel","story",kn + "/" + M.length],["miss","Missables","warn",xn + "/" + X.length],["gar","Garagen","garage",gn + "/" + GA.length],["veh","Fahrzeuge","vehicle",String(V.length)]];
+    $("tabs").innerHTML = defs.map(function (d) { return '<button class="tab" role="tab" data-tab="' + d[0] + '" aria-selected="' + (tab === d[0]) + '" aria-controls="view-' + d[0] + '">' + svg(d[2]) + d[1] + '<span class="badge">' + d[3] + '</span></button>'; }).join("");
+    ["kap","miss","gar","veh"].forEach(function (k) { $("view-" + k).hidden = tab !== k; });
+    $("barfill").style.width = Math.round(kn / M.length * 100) + "%";
+    $("bar").setAttribute("aria-valuenow", kn); $("bar").setAttribute("aria-valuemax", M.length); $("bar").setAttribute("aria-valuemin", 0);
+    $("pct").textContent = kn + " / " + M.length + " Missionen";
+  }
+
+  /* Kapitel */
+  function filtersKap() {
+    var f = S.kap;
+    $("f-kap-chap").innerHTML = chip("Alle", f.chap === "all", "kap:chap:all") + CH.map(function (c) { return chip(c[0] === "P" ? "Prolog" : c[0] === "A" ? "Jederzeit" : "Kap. " + c[0], f.chap === c[0], "kap:chap:" + c[0]); }).join("");
+    $("f-kap-type").innerHTML = Object.keys(TYPES).map(function (k) { return chip(TYPES[k], !!f.type[k], "kap:type:" + k, k); }).join("");
+    $("f-kap-char").innerHTML = chip("Jason", !!f.ch.J, "kap:ch:J") + chip("Lucia", !!f.ch.L, "kap:ch:L");
+    $("f-kap-opt").innerHTML = chip("Nur offene", f.open, "kap:open", "check") + chip("Nur verpassbar / zeitlich", f.miss, "kap:miss", "hourglass") + '<button type="button" class="chip reset" data-f="kap:reset">Filter zurücksetzen</button>';
+  }
+  function matchKap(m) {
+    var f = S.kap;
+    if (f.chap !== "all" && m[0] !== f.chap) return false;
+    if (anyOn(f.type) && !f.type[m[2]]) return false;
+    if (anyOn(f.ch) && !f.ch[m[3]]) return false;
+    if (f.open && done[m.id]) return false;
+    if (f.miss && !/[tmp]/.test(m[4])) return false;
+    if (f.q && (m[1] + " " + m[5]).toLowerCase().indexOf(f.q.toLowerCase()) < 0) return false;
+    return true;
+  }
+  function renderKap() {
+    var out = "", shown = 0;
+    CH.forEach(function (c) {
+      var all = M.filter(function (m) { return m[0] === c[0]; });
+      var vis = all.filter(matchKap);
+      if (!vis.length) return;
+      shown += vis.length;
+      var dn = all.filter(function (m) { return done[m.id]; }).length;
+      var main = vis.filter(function (m) { return m[2] === "story" || m[2] === "task"; });
+      var side = vis.filter(function (m) { return m[2] === "opt" || m[2] === "sf"; });
+      function row(m) {
+        return '<li class="item compact' + (done[m.id] ? " done" : "") + (m[4].indexOf("p") > -1 ? " ponr" : "") + '">' + checkbox(m.id, m[1]) +
+          '<span class="ico c-' + m[2] + '">' + svg(m[2]) + '</span><div class="body"><h3>' + esc(m[1]) + '</h3>' + (m[5] ? '<p>' + esc(m[5]) + '</p>' : "") +
+          '<div class="tags">' + tagsFor(m) + '</div></div></li>';
+      }
+      out += '<section class="chap"><div class="chead"><h2>' + c[1] + '</h2><span class="where">' + esc(c[2]) + '</span>' + (c[3] ? '<span class="pn">' + esc(c[3]) + '</span>' : "") + '<span class="n">' + dn + ' / ' + all.length + '</span></div>';
+      if (main.length) out += (c[0] !== "A" ? '<div class="sublabel">Story in Reihenfolge</div>' : "") + '<ul class="list">' + main.map(row).join("") + '</ul>';
+      if (side.length) out += '<div class="sublabel">Optional und Nebenquests</div><ul class="list">' + side.map(row).join("") + '</ul>';
+      out += '</section>';
+    });
+    $("list-kap").innerHTML = shown ? out : '<div class="empty">Keine Missionen für diese Filter. Setze die Filter zurück oder suche nach einem anderen Begriff.</div>';
+    $("count-kap").textContent = shown + " von " + M.length + " Missionen";
+  }
+
+  /* Missables */
+  function filtersMiss() {
+    var f = S.miss;
+    $("f-miss-chap").innerHTML = chip("Alle", f.chap === "all", "miss:chap:all") + MCH.map(function (c) { return chip(c[0] === "A" ? "Immer" : "Kap. " + c[0], f.chap === c[0], "miss:chap:" + c[0]); }).join("");
+    $("f-miss-cat").innerHTML = CATS.map(function (c) { return chip(c[1], !!f.cat[c[0]], "miss:cat:" + c[0], c[0]); }).join("");
+    $("f-miss-status").innerHTML = Object.keys(STATUS).map(function (s) { return chip(STATUS[s], !!f.status[s], "miss:status:" + s); }).join("");
+    $("f-miss-opt").innerHTML = chip("Nur offene", f.open, "miss:open", "check") + chip("Ultimate-Edition zeigen", f.ult, "miss:ult", "star") + '<button type="button" class="chip reset" data-f="miss:reset">Filter zurücksetzen</button>';
+  }
+  function matchMiss(x) {
+    var f = S.miss;
+    if (f.chap !== "all" && x[1] !== f.chap) return false;
+    if (anyOn(f.cat) && !f.cat[x[2]]) return false;
+    if (anyOn(f.status) && !f.status[x[6]]) return false;
+    if (f.open && done[x[0]]) return false;
+    if (!f.ult && x[7]) return false;
+    if (f.q && (x[3] + " " + x[4] + " " + x[5]).toLowerCase().indexOf(f.q.toLowerCase()) < 0) return false;
+    return true;
+  }
+  function renderMiss() {
+    var out = "", shown = 0;
+    MCH.forEach(function (c) {
+      var all = X.filter(function (x) { return x[1] === c[0]; });
+      var vis = all.filter(matchMiss);
+      if (!vis.length) return;
+      shown += vis.length;
+      var dn = all.filter(function (x) { return done[x[0]]; }).length;
+      out += '<section class="chap"><div class="chead"><h2>' + c[1] + '</h2><span class="where">' + c[2] + '</span>' + (c[3] ? '<span class="pn">' + esc(c[3]) + '</span>' : "") + '<span class="n">' + dn + ' / ' + all.length + '</span></div><ul class="list">' +
+        vis.map(function (x) {
+          return '<li class="item' + (done[x[0]] ? " done" : "") + '">' + checkbox(x[0], x[3]) + '<span class="ico c-' + x[2] + '">' + svg(x[2]) + '</span><div class="body"><h3>' + esc(x[3]) + '</h3><p>' + esc(x[4]) + '</p><div class="tags">' +
+            '<span class="tag dl">' + svg("hourglass") + esc(x[5]) + '</span><span class="tag ' + x[6] + '">' + STATUS[x[6]] + '</span>' + (x[7] ? '<span class="tag ult">' + svg("star") + 'Ultimate Edition</span>' : "") + '</div></div></li>';
+        }).join("") + '</ul></section>';
+    });
+    $("list-miss").innerHTML = shown ? out : '<div class="empty">Keine Einträge für diese Filter.</div>';
+    $("count-miss").textContent = shown + " von " + X.length + " Einträgen";
+  }
+
+  /* Garagen */
+  function filtersGar() {
+    var f = S.gar;
+    $("gintro").innerHTML = '<strong>Zusätzlich zu den 8 kaufbaren Garagen</strong> (je 1 Platz, App «Vice City Real Estate» nach «Daily Driver», Trophäe «Little Boxes» für alle acht) bekommst du diese gratis. Die Quellen zählen 12, 14 oder 15 Garagen und nennen für alle Kaufgaragen 160 000 bis 200 000 $. <strong>Del Rio</strong> und <strong>Southside Storage</strong> sind an Kapitel 3 gebunden.';
+    $("f-gar-type").innerHTML = Object.keys(GTYPES).map(function (k) { return chip(GTYPES[k], !!f.type[k], "gar:type:" + k); }).join("");
+    $("f-gar-opt").innerHTML = chip("Nur offene", f.open, "gar:open", "check") + chip("Editions-Garagen zeigen", f.ult, "gar:ult", "star");
+  }
+  function renderGar() {
+    var f = S.gar;
+    var vis = GA.filter(function (g) { return !(anyOn(f.type) && !f.type[g[1]]) && !(f.open && done[g[0]]) && !(!f.ult && g[7]); });
+    var out = "";
+    Object.keys(GTYPES).forEach(function (t) {
+      var grp = vis.filter(function (g) { return g[1] === t; });
+      if (!grp.length) return;
+      out += '<h2 class="gh">' + GTYPES[t] + '</h2><div class="gg">' + grp.map(function (g) {
+        return '<div class="gcard' + (done[g[0]] ? " done" : "") + '"><div class="gtop"><span class="ico c-garage">' + svg("garage") + '</span><h3>' + esc(g[2]) + '</h3>' + checkbox(g[0], g[2]) + '</div>' +
+          '<dl class="gmeta"><dt>Ort</dt><dd>' + esc(g[3]) + '</dd><dt>Plätze</dt><dd>' + esc(g[4]) + '</dd><dt>Freischalten</dt><dd>' + esc(g[5]) + '</dd></dl>' +
+          '<div class="tags"><span class="tag ' + (g[6] === "Sicher" || g[6] === "Dauerhaft" ? "confirmed" : "dl") + '">' + (g[6] === "Sicher" || g[6] === "Dauerhaft" ? "" : svg("hourglass")) + esc(g[6]) + '</span>' + (g[7] ? '<span class="tag ult">' + svg("star") + 'Edition</span>' : "") + '</div></div>';
+      }).join("") + '</div>';
+    });
+    $("list-gar").innerHTML = out || '<div class="empty">Keine Garagen für diese Filter.</div>';
+  }
+
+  /* Fahrzeuge */
+  var COLS = [["name","Fahrzeug"],["cls","Klasse"],["sp","Speed"],["ac","Beschl."],["rd","Strasse"],["of","Gelände"],["st","Stärke"]];
+  function filtersVeh() {
+    var f = S.veh, used = {};
+    V.forEach(function (v) { used[v.cls] = (used[v.cls] || 0) + 1; });
+    $("f-veh-cls").innerHTML = Object.keys(CLS).filter(function (k) { return used[k]; }).map(function (k) { return chip(CLS[k][0] + " (" + used[k] + ")", !!f.cls[k], "veh:cls:" + k, CLS[k][1]); }).join("");
+    $("f-veh-opt").innerHTML = chip("Nur mit Werten", f.stats, "veh:stats", "check") + '<button type="button" class="chip reset" data-f="veh:reset">Filter zurücksetzen</button>';
+  }
+  function statCell(v) { return v === null ? '<td><span class="stat na">–</span></td>' : '<td><span class="stat"><span>' + v.toFixed(1) + '</span><span class="sb"><i style="width:' + Math.min(100, v * 10) + '%"></i></span></span></td>'; }
+  function renderVeh() {
+    var f = S.veh;
+    $("veh-head").innerHTML = COLS.map(function (c) {
+      var s = f.sort === c[0] ? (f.dir > 0 ? "ascending" : "descending") : "none";
+      return '<th aria-sort="' + s + '"><button type="button" data-sort="' + c[0] + '">' + c[1] + (s === "none" ? "" : s === "ascending" ? " ▲" : " ▼") + '</button></th>';
+    }).join("");
+    var vis = V.filter(function (v) {
+      if (anyOn(f.cls) && !f.cls[v.cls]) return false;
+      if (f.stats && v.sp === null) return false;
+      if (f.q && (v.name + " " + (CLS[v.cls] ? CLS[v.cls][0] : v.cls)).toLowerCase().indexOf(f.q.toLowerCase()) < 0) return false;
+      return true;
+    });
+    vis.sort(function (a, b) {
+      var k = f.sort, x = a[k], y = b[k];
+      if (k === "cls") { x = CLS[a.cls][0]; y = CLS[b.cls][0]; }
+      if (x === null && y === null) return 0; if (x === null) return 1; if (y === null) return -1;
+      if (typeof x === "string") return x.localeCompare(y, "de") * f.dir;
+      return (x - y) * f.dir;
+    });
+    $("veh-body").innerHTML = vis.map(function (v) {
+      var c = CLS[v.cls] || [v.cls, "vehicle"];
+      return '<tr><td class="name">' + esc(v.name) + (v.era ? '<small>' + v.era + '</small>' : "") + '</td><td><span class="cls">' + svg(c[1]) + esc(c[0]) + '</span></td>' + statCell(v.sp) + statCell(v.ac) + statCell(v.rd) + statCell(v.of) + statCell(v.st) + '</tr>';
+    }).join("") || '<tr><td colspan="7" class="empty">Keine Fahrzeuge für diese Filter.</td></tr>';
+    $("count-veh").textContent = vis.length + " von " + V.length + " Fahrzeugen";
+  }
+
+  function rerenderFilters(t) { ({ kap: filtersKap, miss: filtersMiss, gar: filtersGar, veh: filtersVeh })[t](); }
+  function rerender(t) { ({ kap: renderKap, miss: renderMiss, gar: renderGar, veh: renderVeh })[t](); }
+  var DEF = JSON.stringify(S);
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.save) { var sid = b.dataset.save; if (done[sid]) delete done[sid]; else done[sid] = 1; save(); renderSave(); renderKap(); return; }
+    if (b.dataset.stoggle) { saveOpen = !saveOpen; renderSave(); return; }
+    if (b.dataset.ftoggle) { var fb = b.closest(".filters"), col = fb.classList.toggle("collapsed"); b.setAttribute("aria-expanded", String(!col)); b.textContent = col ? "Filter ▾" : "Filter ▴"; return; }
+    if (b.dataset.sview) { saveView = b.dataset.sview === "auto" ? null : parseInt(b.dataset.sview, 10); renderSave(); return; }
+    if (b.dataset.tab) { tab = b.dataset.tab; try { history.replaceState(null, "", "#" + tab); } catch (er) {} renderTabs(); return; }
+    if (b.dataset.sort) { var k = b.dataset.sort; if (S.veh.sort === k) S.veh.dir *= -1; else { S.veh.sort = k; S.veh.dir = (k === "name" || k === "cls") ? 1 : -1; } renderVeh(); return; }
+    if (!b.dataset.f) return;
+    var p = b.dataset.f.split(":"), t = p[0], key = p[1], val = p[2], st = S[t];
+    if (key === "reset") { S[t] = JSON.parse(DEF)[t]; var qi = $("q-" + t); if (qi) qi.value = ""; }
+    else if (key === "chap") st.chap = val;
+    else if (val !== undefined) st[key][val] = !st[key][val];
+    else st[key] = !st[key];
+    rerenderFilters(t); rerender(t);
+  });
+  document.addEventListener("change", function (e) {
+    var id = e.target.dataset && e.target.dataset.check;
+    if (!id) return;
+    if (e.target.checked) done[id] = 1; else delete done[id];
+    save(); renderKap(); renderMiss(); renderGar(); renderTabs(); renderSave();
+  });
+  ["kap","miss","veh"].forEach(function (t) { $("q-" + t).addEventListener("input", function (e) { S[t].q = e.target.value.trim(); rerender(t); }); });
+
+  filtersKap(); filtersMiss(); filtersGar(); filtersVeh();
+  renderKap(); renderMiss(); renderGar(); renderVeh(); renderTabs(); renderSave();
+
+  /* Filter auf dem Handy einklappbar */
+  ["view-kap", "view-miss", "view-veh"].forEach(function (v) {
+    var f = $(v).querySelector(".filters"), row = f.querySelector(".frow");
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip ftoggle"; b.dataset.ftoggle = "1";
+    if (narrow) { f.classList.add("collapsed"); b.textContent = "Filter ▾"; b.setAttribute("aria-expanded", "false"); }
+    else { b.textContent = "Filter ▴"; b.setAttribute("aria-expanded", "true"); }
+    row.appendChild(b);
+  });
+
+  /* Sicherung */
+  function msg(t) { $("bk-msg").textContent = t; }
+  $("bk-copy").addEventListener("click", function () {
+    var code = JSON.stringify({ v: 2, done: done, amt: amount });
+    $("bk-text").value = code;
+    try {
+      navigator.clipboard.writeText(code).then(function () { msg("Code kopiert. Bewahre ihn z. B. in Notizen auf."); }, function () { $("bk-text").select(); msg("Kopieren nicht erlaubt. Markiere den Code im Feld und kopiere ihn von Hand."); });
+    } catch (e) { $("bk-text").select(); msg("Markiere den Code im Feld und kopiere ihn von Hand."); }
+  });
+  $("bk-load").addEventListener("click", function () {
+    try {
+      var d = JSON.parse($("bk-text").value.trim());
+      if (!d || typeof d.done !== "object") throw new Error("x");
+      done = d.done; amount = typeof d.amt === "number" ? d.amt : null;
+      save();
+      try { if (amount === null) localStorage.removeItem(KEY + "-amt"); else localStorage.setItem(KEY + "-amt", String(amount)); } catch (e) {}
+      renderKap(); renderMiss(); renderGar(); renderTabs(); renderSave();
+      msg("Fortschritt geladen: " + Object.keys(done).length + " Haken.");
+    } catch (e) { msg("Der Code ist ungültig. Füge den vollständigen Code ein, der mit { beginnt."); }
+  });
+
+  /* Offline-Nutzung */
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  }
+})();
+</script>
+</body>
+</html>
