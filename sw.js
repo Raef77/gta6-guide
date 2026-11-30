@@ -1,5 +1,5 @@
 // Offline cache: network first, cached copy as fallback.
-const CACHE = "gta6-guide-v1";
+const CACHE = "gta6-guide-v2";
 const CORE = ["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", (e) => {

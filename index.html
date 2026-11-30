@@ -53,28 +53,7 @@ body { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
 .backup .msg { color: var(--ok); font-size: .9rem; min-height: 1.2em; }
 table.veh th:first-child, table.veh td.name { position: sticky; left: 0; z-index: 1; background: var(--panel); }
 table.veh td.name { background: var(--bg); }
-@media (max-width: 700px) {
-  .wrap { padding-top: calc(14px + env(safe-area-inset-top)); padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
-  h1 { font-size: 2.1rem; }
-  .sub { display: none; }
-  .tabs { position: fixed; left: 0; right: 0; bottom: 0; margin: 0; z-index: 30; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
-    padding: 6px max(8px, env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-right));
-    background: rgba(8, 8, 10, .94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--line); }
-  .tab { flex-direction: column; justify-content: center; gap: 2px; padding: 7px 2px; font-size: .82rem; border-radius: 10px; }
-  .tab svg { width: 22px; height: 22px; }
-  .tab .badge { font-size: .68rem; padding: 0 6px; }
-  .save { padding: 12px; gap: 10px; }
-  .save-goal { font-size: 1.7rem; }
-  .amt { margin-left: 0; width: 100%; justify-content: space-between; }
-  .amt input { width: 60%; }
-  .stages { grid-auto-flow: column; grid-auto-columns: 70%; grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; }
-  .stage { scroll-snap-align: start; }
-  .chk { padding: 2px 4px 4px 0; }
-  .box { width: 26px; height: 26px; }
-  .chip { padding: 8px 12px; }
-  .chead h2 { font-size: 1.6rem; }
-  section.chap { margin-top: 20px; }
-}
+
 header.top { display: flex; flex-direction: column; gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--line); position: relative; }
 header.top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; background: var(--sunset); }
 h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.2rem, 7vw, 3.6rem); line-height: .95; margin: 0; text-transform: uppercase; text-wrap: balance; }
@@ -128,7 +107,10 @@ ul.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction
 .ico svg { width: 19px; height: 19px; }
 .c-weapon { color: var(--pink); } .c-vehicle { color: var(--orange); } .c-clothing { color: var(--purple); }
 .c-collect { color: var(--yellow); } .c-mission, .c-story { color: var(--cyan); } .c-money { color: var(--ok); } .c-garage { color: #ff7ad1; }
-.c-task { color: var(--muted); } .c-opt { color: var(--yellow); } .c-sf { color: var(--pink); }
+.c-task { color: var(--muted); } .c-boost { color: #ff5d73; }
+.tag.st-h { color: #ff8a9a; border-color: #5a2030; background: #1e0c11; }
+.tag.st-s { color: var(--cyan); border-color: #1d4660; background: #0b1820; }
+.tag.st-f { color: var(--claim); border-color: #3d3466; background: #14102a; } .c-opt { color: var(--yellow); } .c-sf { color: var(--pink); }
 .body h3 { margin: 0 0 2px; font: 600 1.02rem var(--font-body); }
 .body p { margin: 0 0 7px; color: #cfcbd9; font-size: .93rem; max-width: 72ch; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -229,6 +211,28 @@ footer { margin-top: 40px; color: var(--muted); font-size: .85rem; border-top: 1
   .chead .pn { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+@media (max-width: 700px) {
+  .wrap { padding-top: calc(14px + env(safe-area-inset-top)); padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  h1 { font-size: 2.1rem; }
+  .sub { display: none; }
+  .tabs { position: fixed; left: 0; right: 0; bottom: 0; margin: 0; z-index: 30; display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px;
+    padding: 6px max(8px, env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-right));
+    background: rgba(8, 8, 10, .94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--line); }
+  .tab { flex-direction: column; justify-content: center; gap: 2px; padding: 7px 1px; font-size: .74rem; letter-spacing: .02em; border-radius: 10px; min-width: 0; }
+  .tab svg { width: 22px; height: 22px; }
+  .tab .badge { font-size: .68rem; padding: 0 6px; }
+  .save { padding: 12px; gap: 10px; }
+  .save-goal { font-size: 1.7rem; }
+  .amt { margin-left: 0; width: 100%; justify-content: space-between; }
+  .amt input { width: 60%; }
+  .stages { grid-auto-flow: column; grid-auto-columns: 70%; grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; }
+  .stage { scroll-snap-align: start; }
+  .chk { padding: 2px 4px 4px 0; }
+  .box { width: 26px; height: 26px; }
+  .chip { padding: 8px 12px; }
+  .chead h2 { font-size: 1.6rem; }
+  section.chap { margin-top: 20px; }
+}
 </style>
 </head>
 <body>
@@ -272,6 +276,15 @@ footer { margin-top: 40px; color: var(--muted); font-size: .85rem; border-top: 1
       <div class="frow"><span class="flabel">Optionen</span><span id="f-gar-opt" class="frow"></span></div>
     </div>
     <div id="list-gar"></div>
+  </div>
+
+  <div id="view-boost" role="tabpanel" hidden>
+    <div class="intro">Versteckte Aufträge, die <strong>dauerhaft</strong> die maximale Gesundheit, Ausdauer oder den Fokus erhöhen. Keiner ist auf der Karte markiert. Ein Boost gilt <strong>nur für die Figur, die ihn abschliesst</strong>, wähle die Figur also vorher. Training im Gym steigert die Werte nur langsam.</div>
+    <div class="filters">
+      <div class="frow"><span class="flabel">Wert</span><span id="f-boost-stat" class="frow"></span></div>
+      <div class="frow"><span class="flabel">Optionen</span><span id="f-boost-opt" class="frow"></span></div>
+    </div>
+    <div id="list-boost"></div>
   </div>
 
   <div id="view-veh" role="tabpanel" hidden>
@@ -320,6 +333,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: .85rem; border-top: 1
     boat: '<path d="M3 15l2 5h14l2-5zM12 3v12M12 4l6 9H12"/>',
     plane: '<path d="M2 13l8-2 4-8h2l-2 8 6 1 2-2h1l-1 4 1 4h-1l-2-2-6 1 2 8h-2l-4-8-8-2z"/>',
     bike: '<circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M10 9l-1-3H7M15 9l1-3h2"/>',
+    boost: '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/><path d="M8 11h2l1-2 2 4 1-2h2"/>',
     truck: '<path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/>'
   };
   function svg(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[n] || ICONS.vehicle) + '</svg>'; }
@@ -562,6 +576,8 @@ footer { margin-top: 40px; color: var(--muted); font-size: .85rem; border-top: 1
     ["cl3","1","clothing","Sonnenbrille für Lucia","Ein Paar auf dem mittleren Deck der Yacht in «Day Release».","Ende «Day Release»","confirmed",0],
     ["cl4","1","clothing","Halskette für Lucia (475 $)","Juwelier The Siren's Chest nach «Feng Shui». Falls verpasst, in Kapitel 2 über Lindas Miete zurückholen.","Start «Tourist Trap»","confirmed",0],
     ["cl5","1","clothing","Andys Jacke für Lucia","Mit Andy entkommen. Eine Quelle sagt, nicht verpassbar, eine andere setzt «Coming Home» als Frist.","Start «Coming Home»","disputed",0],
+    ["s1","1","money","Bargeld im Trailer («Gone Fishing»)","Laut TikTok-Guides liegt in der Mission Bargeld im Trailer im Lager. Vor dem Wegfliegen mitnehmen.","Ende «Gone Fishing»","claimed",0],
+    ["s2","1","money","Donnies SBW-Stash (2590 $)","Laut TikTok im Hangar bei der Mile Zero Air Station während «Don Gone». Zählt als Narkotika: bei Brians Lager abgeben.","Ende «Don Gone»","claimed",0],
     ["co1","1","collect","Macizo-Zigarren","Nach «Pipework» landet die Zigarrenkiste im Hof. Aufheben, bevor du gehst.","Verlassen von Mandys Haus","confirmed",0],
     ["v1","1","vehicle","Shirleys Penumbra","Nach «Steal the Scooter» behalten und in eine Garage fahren.","Start «Tourist Trap»","confirmed",0],
     ["v2","1","vehicle","Gratis Ganado-Retro-Umbau","Pro-Builds-Menü bei Coastal Auto Care in Key Lento, rund um «Just a Scratch».","Ende «Just a Scratch»","confirmed",1],
@@ -595,13 +611,14 @@ footer { margin-top: 40px; color: var(--muted); font-size: .85rem; border-top: 1
     ["mo6","2","money","Extra-Geld am Airstrip in «Slam Dunk»","Vor dem Wegfahren einsammeln.","Verlassen des Airstrips","claimed",0],
     ["mo7","2","money","Starlet Motel","Safehouse weg mit «Checking Out».","«Checking Out»","confirmed",0],
     ["w5","3","weapon","Montys 1992-Pistole","«The Missing Link», Fotoraum.","Ende der Mission","confirmed",0],
-    ["v6","3","vehicle","Pfister Growler (Vanessas Auto)","Laptop-Rätsel in der Bayside-Wohnung, Garage-Code 92665.","Cartel Heist oder Auszug","disputed",0],
+    ["v6","3","vehicle","Pfister Growler (Vanessas Auto)","Laptop im Schlafzimmer der Bayside-Wohnung (Passwort laut TikTok: MUFFINS-QUEEN-15), dann Garage-Code 92665 bei Auntie's Place.","Cartel Heist oder Auszug","disputed",0],
     ["v7","3","vehicle","Grotti Cheetah 1010","Snapmatic-Post lesen, fünf Murals fotografieren, an der Garage «1010» eingeben.","Vor dem Cartel Heist","disputed",0],
     ["g1","3","garage","Del Rio Boulevard Garage","Über Vanessas Laptop. La Perle, neben Auntie's Place.","Cartel Heist oder Auszug","disputed",0],
     ["g2","3","garage","Southside Storage","Belohnung für alle fünf 1010-Murals, mit Cheetah 1010.","Vor dem Cartel Heist","disputed",0],
     ["co7","3","collect","2 Magazine in der Bayside-Wohnung","«Passion B.C.» (Badewanne), «Two Pricks in the Bush» (vor dem TV).","Ende Kapitel 3","confirmed",0],
     ["m12","3","mission","Race Against Yago","Nach «Bumper to Bumper». Salton, «Freeway Run» wählen.","Sanduhr, Frist unbekannt","confirmed",0],
     ["m13","3","mission","Halifax («Dubious Provenance»)","Nicht abweisen, sonst Teil 2 und 3 samt '32 Hustler weg.","Ende Kapitel 3","confirmed",0],
+    ["s3","3","mission","Leguan-Wettschiessen (Fokus-Boost)","Wald östlich von Port Gellhorn. Ein Guide meldet, dass es nach Ende von Kapitel 3 nicht mehr verfügbar ist.","Ende Kapitel 3","claimed",0],
     ["mo8","3","money","Rote Tasche in «Bricked Up»","3500 $ plus Bonus im ersten Raum.","Verlassen des Raums","confirmed",0],
     ["mo9","3","money","Bayside-Wohnung","Safehouse weg mit dem Auszug.","Auszug «Ocean Beach»","confirmed",0],
     ["w6","4","weapon","Francisco's LMG-6","Letzter Kampf in «VCIA Takedown», vor dem Van aufheben.","Ende «VCIA Takedown»","disputed",0],
@@ -618,6 +635,22 @@ footer { margin-top: 40px; color: var(--muted); font-size: .85rem; border-top: 1
     ["m22","A","mission","Manuell speichern vor Wendepunkten","Keine Mission lässt sich wiederholen. 15 manuelle Slots.","Vor jedem Wendepunkt","confirmed",0],
     ["m23","A","mission","Kriminalprofil «Irredeemable»","Dauerhaft, getrennt für Jason und Lucia.","Vor Erreichen","confirmed",0],
     ["co8","A","collect","Magazine in Story-Gebäuden","Vor dem Verlassen jedes Gebäude prüfen.","Vor dem Verlassen","claimed",0]
+  ];
+
+  /* ---------- Permanente Boosts: id, Name, Werte (H/S/F), ab Kapitel, Figur, verpassbar, Ort, Ablauf, Extra, Status ---------- */
+  var STATS = { H: ["Gesundheit","st-h"], S: ["Ausdauer","st-s"], F: ["Fokus","st-f"] };
+  var B = [
+    ["b1","Get Shirley's Rum","F","Kap. 1","Nur Jason","Ja, mit dem Start von «Tourist Trap»","Shirleys Haus, Key Lento","Shirley fragt während «Pipework» nach Rum. Kauf ihn bei Three Sheets Liquor und bring ihn zurück.","Parrot-Stash hinter dem Laden auf demselben Weg","confirmed"],
+    ["b2","Alien-Rettung (UFO)","HSF","ab Kap. 2","Die entführte Figur","","Leeres Auto mit flackernden Lichtern auf einer dunklen Strasse in Kelly County, nahe Starlet Motel","Nachts und allein fahren, der Kleiderspur zur Frau im UFO-Strahl folgen. Danach schlafen, im Traum den Code merken, die Anlage bei South Point Airfield finden, Rätsel lösen und den Alien hinaustragen. Der Boost kommt erst nach der Rettung.","Bester Boost: alle drei Werte","confirmed"],
+    ["b3","Circles of Hell (Satan besiegen)","H","ab Kap. 2","Beide, allein","","Rot beleuchtete Garage im Norden von Port Gellhorn","Nur spät nachts, die Zeitangaben schwanken (etwa 22–1 Uhr oder 0–4 Uhr). Ist die Garage zu, eine andere Nacht probieren. Satan nur treffen, wenn seine Lebensleiste rot ist.","Hellspawn Comshot 12 (Schrotflinte), Top, Tattoo","confirmed"],
+    ["b4","Experimentelle Droge","H","jederzeit","Wer sie nimmt","","Labor der Mill Station Radar Base, Grassrivers","Von Norden zum Dachluk. Die Droge liegt im Eckzimmer auf dem Tisch beim Patientenstuhl. Rechne mit einer Gang.","Hostile Super400 (Lager), Granatwerfer (Dachkabine)","claimed"],
+    ["b5","The Final Flush","S","jederzeit","Nur eine Figur","","#NOFLUSHERS-Plakat in einer öffentlichen Toilette (am einfachsten Corsair Key)","Plakat mit WAiNK scannen und «TRUTH» antworten. Nachts Dr. Merle bei Frank's Waffles in Tequesta treffen, zur Kläranlage Gloriana Key folgen. Am Ende selbst in die Kammer steigen, sonst gibt es keinen Boost.","Zählt für «Strangers & Freaks»","confirmed"],
+    ["b6","Pilz-Trip (Container)","S","jederzeit","Wer das Paket isst","","Mittlerer von drei Containern hinter einem Grill, Baustelle am Lake Tallaloko","Zuerst den Hebel am Ende des grauen Gangs ziehen, sonst wiederholen sich die Räume. Nicht «Give Up» wählen.","Tattoo «Mind Maze Left Leg Award»","confirmed"],
+    ["b7","Kyles mutierte Erdbeere","S","Kap. 2","Beide","","McKittrick Farm, Kelly County (Flyer an der Motel-Rezeption)","Nach «Collect Chemicals for Kyle» die angebotene Erdbeere essen. Spätere Erdbeeren aus der Scheune wirken nur kurz. PowerPyx nennt auch die erste nur temporär.","","disputed"],
+    ["b8","Leguan-Wettschiessen","F","ab Kap. 2","Beide","Möglich, laut einem Guide nach Ende von Kapitel 3","Wald östlich von Port Gellhorn, bei der Strassenbaustelle","Mit dem Duke-556-Gewehr an Kürbissen üben, die Wette über 250 $ annehmen und mehr Leguane treffen als die Gegner.","250 $ Gewinn","disputed"],
+    ["b9","Brainwasher / Project Rumba","F","ab Kap. 3","Beide","","IAA-Bunker Big Pine (Fortsetzung des Russo-Bunkers)","Neue Aufnahme abspielen, zweiten Knopf im Kontrollraum drücken, in den Stuhl vor dem Monitor setzen. Zeitschleifen-Rätsel lösen, «Break the Cycle» wählen und Russo mit einem sauberen Schuss ausschalten.","Brainwasher-1922-Pistole, Tattoo","confirmed"],
+    ["b10","Meditationsplätze","F","laufend","Die Figur, die meditiert","Einer: Balkon in Kapitel 1","18 Plätze in ganz Leonida","Jede Meditation erhöht den Fokus. Für 100 % braucht es 15 von 18.","","confirmed"],
+    ["b11","Schiessstände: Gold","F","laufend","Wer schiesst","","Griffin Shooting Range und Rodgers Ranch & Shooting Range","Auf allen Kursen Gold holen.","","claimed"]
   ];
 
   /* ---------- Garagen ---------- */
@@ -968,10 +1001,11 @@ Stanley Furrow TC 2350|Industrial||||||2010s
     kap: { q: "", chap: "all", type: {}, ch: {}, open: false, miss: false },
     miss: { q: "", chap: "all", cat: {}, status: {}, open: false, urgent: false, ult: true },
     gar: { type: {}, open: false, ult: true },
+    boost: { stat: {}, open: false, miss: false },
     veh: { q: "", cls: {}, stats: true, sort: "sp", dir: -1 }
   };
   var tab = "kap";
-  try { var h = location.hash.replace("#", ""); if (["kap","miss","gar","veh"].indexOf(h) > -1) tab = h; } catch (e) {}
+  try { var h = location.hash.replace("#", ""); if (["kap","miss","boost","gar","veh"].indexOf(h) > -1) tab = h; } catch (e) {}
 
   function tagsFor(m) {
     var t = "";
@@ -991,9 +1025,10 @@ Stanley Furrow TC 2350|Industrial||||||2010s
     var kn = M.filter(function (m) { return done[m.id]; }).length;
     var xn = X.filter(function (x) { return done[x[0]]; }).length;
     var gn = GA.filter(function (g) { return done[g[0]]; }).length;
-    var defs = [["kap","Kapitel","story",kn + "/" + M.length],["miss","Missables","warn",xn + "/" + X.length],["gar","Garagen","garage",gn + "/" + GA.length],["veh","Fahrzeuge","vehicle",String(V.length)]];
+    var bn = B.filter(function (b) { return done[b[0]]; }).length;
+    var defs = [["kap","Kapitel","story",kn + "/" + M.length],["miss","Missables","warn",xn + "/" + X.length],["boost","Boosts","boost",bn + "/" + B.length],["gar","Garagen","garage",gn + "/" + GA.length],["veh","Autos","vehicle",String(V.length)]];
     $("tabs").innerHTML = defs.map(function (d) { return '<button class="tab" role="tab" data-tab="' + d[0] + '" aria-selected="' + (tab === d[0]) + '" aria-controls="view-' + d[0] + '">' + svg(d[2]) + d[1] + '<span class="badge">' + d[3] + '</span></button>'; }).join("");
-    ["kap","miss","gar","veh"].forEach(function (k) { $("view-" + k).hidden = tab !== k; });
+    ["kap","miss","boost","gar","veh"].forEach(function (k) { $("view-" + k).hidden = tab !== k; });
     $("barfill").style.width = Math.round(kn / M.length * 100) + "%";
     $("bar").setAttribute("aria-valuenow", kn); $("bar").setAttribute("aria-valuemax", M.length); $("bar").setAttribute("aria-valuemin", 0);
     $("pct").textContent = kn + " / " + M.length + " Missionen";
@@ -1100,6 +1135,34 @@ Stanley Furrow TC 2350|Industrial||||||2010s
     $("list-gar").innerHTML = out || '<div class="empty">Keine Garagen für diese Filter.</div>';
   }
 
+  /* Boosts */
+  function filtersBoost() {
+    var f = S.boost;
+    $("f-boost-stat").innerHTML = Object.keys(STATS).map(function (k) { return chip(STATS[k][0], !!f.stat[k], "boost:stat:" + k, "boost"); }).join("");
+    $("f-boost-opt").innerHTML = chip("Nur offene", f.open, "boost:open", "check") + chip("Nur verpassbare", f.miss, "boost:miss", "hourglass") + '<button type="button" class="chip reset" data-f="boost:reset">Filter zurücksetzen</button>';
+  }
+  function renderBoost() {
+    var f = S.boost;
+    var vis = B.filter(function (b) {
+      if (anyOn(f.stat) && !b[2].split("").some(function (s) { return f.stat[s]; })) return false;
+      if (f.open && done[b[0]]) return false;
+      if (f.miss && !b[5]) return false;
+      return true;
+    });
+    var cnt = { H: 0, S: 0, F: 0 }; B.forEach(function (b) { b[2].split("").forEach(function (s) { cnt[s]++; }); });
+    var out = '<section class="chap"><div class="chead"><h2>Dauerhafte Boosts</h2><span class="where">' + cnt.H + '× Gesundheit · ' + cnt.S + '× Ausdauer · ' + cnt.F + '× Fokus</span><span class="n">' + B.filter(function (b) { return done[b[0]]; }).length + ' / ' + B.length + '</span></div><ul class="list">';
+    out += vis.map(function (b) {
+      return '<li class="item' + (done[b[0]] ? " done" : "") + '">' + checkbox(b[0], b[1]) + '<span class="ico c-boost">' + svg("boost") + '</span><div class="body"><h3>' + esc(b[1]) + '</h3>' +
+        '<p><strong>Wo:</strong> ' + esc(b[6]) + '</p><p>' + esc(b[7]) + '</p>' + (b[8] ? '<p><strong>Zusätzlich:</strong> ' + esc(b[8]) + '</p>' : "") +
+        '<div class="tags">' + b[2].split("").map(function (s) { return '<span class="tag ' + STATS[s][1] + '">+ ' + STATS[s][0] + '</span>'; }).join("") +
+        '<span class="tag">' + esc(b[3]) + '</span><span class="tag ' + (b[4] === "Nur Jason" ? "jason" : "") + '">' + esc(b[4]) + '</span>' +
+        (b[5] ? '<span class="tag miss">' + svg("hourglass") + 'Verpassbar: ' + esc(b[5]) + '</span>' : "") +
+        '<span class="tag ' + b[9] + '">' + STATUS[b[9]] + '</span></div></div></li>';
+    }).join("");
+    out += '</ul></section>';
+    $("list-boost").innerHTML = vis.length ? out : '<div class="empty">Keine Boosts für diese Filter.</div>';
+  }
+
   /* Fahrzeuge */
   var COLS = [["name","Fahrzeug"],["cls","Klasse"],["sp","Speed"],["ac","Beschl."],["rd","Strasse"],["of","Gelände"],["st","Stärke"]];
   function filtersVeh() {
@@ -1135,8 +1198,8 @@ Stanley Furrow TC 2350|Industrial||||||2010s
     $("count-veh").textContent = vis.length + " von " + V.length + " Fahrzeugen";
   }
 
-  function rerenderFilters(t) { ({ kap: filtersKap, miss: filtersMiss, gar: filtersGar, veh: filtersVeh })[t](); }
-  function rerender(t) { ({ kap: renderKap, miss: renderMiss, gar: renderGar, veh: renderVeh })[t](); }
+  function rerenderFilters(t) { ({ kap: filtersKap, miss: filtersMiss, boost: filtersBoost, gar: filtersGar, veh: filtersVeh })[t](); }
+  function rerender(t) { ({ kap: renderKap, miss: renderMiss, boost: renderBoost, gar: renderGar, veh: renderVeh })[t](); }
   var DEF = JSON.stringify(S);
 
   document.addEventListener("click", function (e) {
@@ -1160,12 +1223,12 @@ Stanley Furrow TC 2350|Industrial||||||2010s
     var id = e.target.dataset && e.target.dataset.check;
     if (!id) return;
     if (e.target.checked) done[id] = 1; else delete done[id];
-    save(); renderKap(); renderMiss(); renderGar(); renderTabs(); renderSave();
+    save(); renderKap(); renderMiss(); renderBoost(); renderGar(); renderTabs(); renderSave();
   });
   ["kap","miss","veh"].forEach(function (t) { $("q-" + t).addEventListener("input", function (e) { S[t].q = e.target.value.trim(); rerender(t); }); });
 
-  filtersKap(); filtersMiss(); filtersGar(); filtersVeh();
-  renderKap(); renderMiss(); renderGar(); renderVeh(); renderTabs(); renderSave();
+  filtersKap(); filtersMiss(); filtersBoost(); filtersGar(); filtersVeh();
+  renderKap(); renderMiss(); renderBoost(); renderGar(); renderVeh(); renderTabs(); renderSave();
 
   /* Filter auf dem Handy einklappbar */
   ["view-kap", "view-miss", "view-veh"].forEach(function (v) {
@@ -1193,7 +1256,7 @@ Stanley Furrow TC 2350|Industrial||||||2010s
       done = d.done; amount = typeof d.amt === "number" ? d.amt : null;
       save();
       try { if (amount === null) localStorage.removeItem(KEY + "-amt"); else localStorage.setItem(KEY + "-amt", String(amount)); } catch (e) {}
-      renderKap(); renderMiss(); renderGar(); renderTabs(); renderSave();
+      renderKap(); renderMiss(); renderBoost(); renderGar(); renderTabs(); renderSave();
       msg("Fortschritt geladen: " + Object.keys(done).length + " Haken.");
     } catch (e) { msg("Der Code ist ungültig. Füge den vollständigen Code ein, der mit { beginnt."); }
   });
